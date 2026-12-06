@@ -1,9 +1,9 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "provider": "openai",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "base_url": "https://api.cloudflare.com/client/v4/accounts/03a181d8ad1214aa251055d6fea79fe6/ai/v1",
+    "api_key_env": "CLOUDFLARE_API_TOKEN",
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 1,
