@@ -6,193 +6,113 @@ lang: zh
 ---
 
 {% raw %}
-> 从 32 条内容中筛选出 9 条重要资讯。
+> 从 11 条内容中筛选出 6 条重要资讯。
 
 ---
 
-**科技新闻**
-1. [匿名 Lean 证明解析奇点](#item-tech-news-1) ⭐️ 9.0/10
-2. [开源模型成为数学研究的可靠助手](#item-tech-news-2) ⭐️ 8.0/10
-3. [美国安全局考虑限制 AI 密码学研究](#item-tech-news-3) ⭐️ 8.0/10
-4. [天问二号成功完成小行星 2016HO3 首次采样](#item-tech-news-4) ⭐️ 8.0/10
-5. [谷歌 DeepMind 开源 Formal Papers](#item-tech-news-5) ⭐️ 8.0/10
-6. [苹果考虑为 AI 智能体打造应用商店](#item-tech-news-6) ⭐️ 8.0/10
-7. [谷歌智能竞价仅需 10 个成交订单即可学习](#item-tech-news-7) ⭐️ 7.0/10
+**AEO / GEO**
+1. [Google 搜索控制台现在报告 AI 搜索点击](#item-aeo-geo-1) ⭐️ 9.0/10
+2. [研究发现添加统计数据和引语对 AI 引用影响微小](#item-aeo-geo-2) ⭐️ 8.0/10
+3. [IAB 研究：39% 的广告商正在丢失搜索查询数据](#item-aeo-geo-3) ⭐️ 7.0/10
+4. [ChatGPT 广告支持 GA4 数据导入](#item-aeo-geo-4) ⭐️ 7.0/10
+5. [谷歌 AI 点击率低于普通结果，但某些页面类型除外](#item-aeo-geo-5) ⭐️ 7.0/10
 
-**财经新闻**
-1. [梅赛德斯-奔驰与劳方达成初步协议](#item-finance-news-1) ⭐️ 8.0/10
-2. [纳斯达克正式开启“23/5”交易模式](#item-finance-news-2) ⭐️ 8.0/10
+**SEO**
+1. [SEO-skills v0.48.4 更新](#item-seo-1) ⭐️ 7.0/10
 
 ---
 
-## 科技新闻
+## AEO / GEO
 
-<a id="item-tech-news-1"></a>
-### [匿名 Lean 证明解析奇点](https://www.math.ias.edu/~bhatt/resolutions/index.html) ⭐️ 9.0/10
+<a id="item-aeo-geo-1"></a>
+### [Google 搜索控制台现在报告 AI 搜索点击](https://www.semrush.com/blog/google-search-console-reports-ai-search-clicks/) ⭐️ 9.0/10
 
-匿名的 Lean 证明解析奇点已经被分享，这是一个 60 年来一直未解决的代数几何问题，引发了数学界关于其潜在影响和意义的讨论。这个问题的解决对数学有着重要的影响，之前 Heisuke Hironaka 因证明了该问题的限制版本而获得了菲尔兹奖。
+Google 搜索控制台现在可以显示来自其生成式 AI 功能（包括 AI 概述和 AI 模式）的点击和点击率（CTR）。此外，Google 还更新了其搜索控制台洞察报告，添加了主题级别的数据和新的指标——AI 展示份额。点击和 CTR 数据现在可供全球网站使用，扩展了 Google 早些时候引入的 AI 性能报告，该报告之前仅显示展示次数。
 
-hackernews · fireflysentinel · 12月7日 01:58 · [社区讨论](https://news.ycombinator.com/item?id=50790089)
+rss · Semrush Blog · 12月7日 12:03
 
-**「背景」** 解析奇点是一个长期未解决的代数几何问题，已有 60 年历史。日本数学家平泽弘康曾因证明该问题的特定版本而获得菲尔兹奖。该问题的解决对数学领域具有重要意义。根据维基百科的解释，重要性是指实体对世界产生影响的属性，因此，对于数学领域来说，解析奇点的解决方案如果被证明是正确的，将对数学领域产生重大影响。
+**「背景」** Google 早些时候引入了 AI 性能报告，仅显示展示次数。现在，Google 更新了其搜索控制台洞察报告，添加了新的指标和功能，以帮助网站跟踪其在 AI 生成搜索结果中的表现。这个更新是 Google Search Console 的一个重要发展，尤其是对于 AEO 和 GEO 来说。
 
-**「影响」** 如果该证明被证实是正确的，它可能会对代数几何和数学领域产生重大影响，可能会导致新的研究方向和突破。
+**「影响」** 这个更新为网站提供了新的指标来跟踪其在 AI 生成搜索结果中的表现。通过分析点击和 CTR 数据，网站可以更好地了解其 AI 出现的效果，并优化其内容以提高 AI 搜索性能。然而，需要注意的是，Google 的报告仅账户包含链接到网站的 AI 出现，不包括未链接的品牌提及或其他 AI 平台上的可见性。
 
-**「社区讨论」** 社区成员正在讨论该证明的潜在影响和意义，一些人认为这是一个开创性的结果，而其他人则对其重要性和潜在应用持有疑问。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Importance">Importance - Wikipedia</a></li>
-<li><a href="https://www.merriam-webster.com/dictionary/importance">IMPORTANCE Definition &amp; Meaning - Merriam-Webster</a></li>
-<li><a href="https://www.merriam-webster.com/thesaurus/importance">IMPORTANCE Synonyms: 74 Similar and Opposite Words - ...</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Algebraic Geometry`, `#Mathematics`, `#Proof Assistance`
+**标签**: `#AEO`, `#GEO`, `#Google Search Console`, `#AI search metrics`
 
 ---
 
-<a id="item-tech-news-2"></a>
-### [开源模型成为数学研究的可靠助手](https://hy.tencent.ai/research/hymath?langVersion=en) ⭐️ 8.0/10
+<a id="item-aeo-geo-2"></a>
+### [研究发现添加统计数据和引语对 AI 引用影响微小](https://www.searchenginejournal.com/adding-stats-quotes-barely-moved-ai-citations-study-finds/600401/) ⭐️ 8.0/10
 
-腾讯的 Hy4 模型及其变体在解决数学问题方面展示了令人印象深刻的能力，利用了 Lean 形式化和多智能体定理证明系统等技术。Hy4 模型直接解决了 52 个开源数学问题，而当 Hy4 与 HyProver（其多智能体定理证明系统）配对时，解决了 13 个额外的问题。总共解决了 65 个开源数学问题，占 benchmark 问题的 140 个中的 65 个。
+最近的一项研究发现，添加统计数据、引语或来源引用到网页中对 AI 模型的引用影响很小，仅提高了 2-4%的引用率。然而，编辑网页以解决忽略问题可以显著增加引用率，最高可达 80%。该研究使用 OpenAI 的 GPT-4.1-mini 模型进行实验，测试了 160 个问题，结果表明编辑网页以解决忽略问题比添加统计数据、引语或来源引用更有效。该研究的结果对内容创作者和 SEO 优化人员具有重要意义。
 
-hackernews · iamjs · 12月6日 16:04 · [社区讨论](https://news.ycombinator.com/item?id=50784883)
+rss · Search Engine Journal · 12月7日 09:30
 
-**「背景」** 腾讯的 Hy4 模型及其变体利用 Lean 形式化和多智能体定理证明系统等技术，展示了在解决数学问题方面的出色能力。早先，腾讯发布并开源了 Hy4 预览版，这是一种新一代的混合专家（MoE）旗舰模型，共有 770B 参数，其中 49B 参数在每个 token 上激活。同时，Hy4 预览版的上下文窗口超过 1M 个 token。
+**「背景」** 2023 年的一项研究曾发现添加统计数据、引语和来源引用可以提高网页的可见性约 30-40%。然而，该研究使用的指标是 AI 答案中引用的网页内容比例，而不是是否引用了网页。新的研究使用了不同的指标，结果发现添加统计数据、引语或来源引用对 AI 引用影响很小。
 
-**「影响」** 这些开源模型的发展可能会对数学研究产生重大影响，因为它们可以帮助解决长期未解决的数学问题，并可能发现新的数学概念和关系。同时，社区也指出这些模型的成功在一定程度上依赖于 Lean 形式化和足够的计算资源。
+**「影响」** 该研究的结果对内容创作者和 SEO 优化人员具有重要意义。内容创作者可以通过编辑网页以解决忽略问题来提高网页的引用率，而不是仅仅添加统计数据、引语或来源引用。同时，SEO 优化人员也可以使用该研究的结果来优化网页的内容和结构，以提高网页的可见性和引用率。
 
-**「社区讨论」** 社区成员讨论了这些模型的能力和局限性，指出它们的成功不仅仅依赖于自身的智能，还依赖于 Lean 形式化和足够的计算资源。同时，也有人比较了不同模型的性能，讨论了如何更好地利用这些模型解决数学问题。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://news.ycombinator.com/item?id=50784883">Tencent solves 65 unsolved math problems with... | Hacker News</a></li>
-<li><a href="https://huggingface.co/tencent/Hy4-preview">tencent / Hy 4 -preview · Hugging Face</a></li>
-<li><a href="https://www.tencent.com/tencent-releases-and-open-sources-tencent-hy4-preview/">Tencent Releases and Open-Sources Tencent Hy 4 preview - Tencent</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Artificial Intelligence`, `#Mathematics`, `#Open-Source Models`, `#Theorem Proving`
+**标签**: `#AEO`, `#GEO`, `#AI citations`, `#search engine optimization`
 
 ---
 
-<a id="item-tech-news-3"></a>
-### [美国安全局考虑限制 AI 密码学研究](https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/) ⭐️ 8.0/10
+<a id="item-aeo-geo-3"></a>
+### [IAB 研究：39% 的广告商正在丢失搜索查询数据](https://www.searchenginejournal.com/39-of-advertisers-are-losing-search-query-data-45-are-gaining-it-iab-finds/599927/) ⭐️ 7.0/10
 
-美国国家安全局（NSA）正在考虑限制 AI 公司的密码学研究，包括要求研究人员持安全许可，并让 NSA 优先查看 AI 破解密码的重大发现。谷歌、OpenAI 和 Anthropic 已经暂停相关工作。若要求安全许可，这将是 1990 年代以来美国最严格的密码技术限制。
+IAB 的一项研究发现，39% 的广告商正在丢失搜索查询数据，而 45% 的广告商正在获得更多的搜索查询数据。这项研究调查了 350 名美国的测量决策者，结果显示搜索查询数据是最容易丢失的信号。研究还发现，使用 AI 助手的用户可能会导致搜索查询数据的丢失，进而影响广告的归因和管理。
 
-hackernews · m-hodges · 12月6日 20:29 · [社区讨论](https://news.ycombinator.com/item?id=50787397)
+rss · Search Engine Journal · 12月7日 15:00
 
-**「背景」** 美国国家安全局（NSA）是美国国防部下属的一个情报机构，负责全球监控、收集和处理信息和数据用于情报和反情报目的，专门从事信号情报（SIGINT）领域。NSA 曾在 1990 年代对密码技术实施过限制，现考虑限制 AI 公司的密码学研究，包括要求研究人员持安全许可，并让 NSA 优先查看 AI 破解密码的重大发现。
+**「背景」** IAB 的研究是对广告商使用 AI 助手对搜索查询数据影响的调查。之前，Google 曾经改变了搜索词汇报告的方式，导致一些搜索词汇变得不可见。同时，AI 助手的兴起也导致了搜索查询数据的丢失。
 
-**「影响」** 此举可能会对加密和密码学研究产生重大影响，特别是如果 NSA 限制 AI 公司的研究工作。OpenAI 和 Anthropic 认为，放缓正当研究无法阻止对手取得类似发现。
+**「影响」** 研究结果表明，广告商需要采取措施来解决搜索查询数据的丢失问题。IAB 建议 AI 平台应提供一致的、可识别的引用数据，以帮助广告商了解 AI 的贡献。同时，广告商也需要调整自己的测量方法，以适应 AI 助手的兴起。
 
-**「社区讨论」** 社区成员对此举的必要性和有效性存在不同意见，一些人认为这可能是 NSA 试图防止对手发现密码学弱点的尝试，而其他人则认为这可能是对加密研究的过度限制。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/National_Security_Agency">National Security Agency - Wikipedia</a></li>
-<li><a href="https://www.usa.gov/agencies/national-security-agency">National Security Agency ( NSA ) | USAGov</a></li>
-
-</ul>
-</details>
-
-**标签**: `#artificial intelligence`, `#cryptography`, `#national security`
+**标签**: `#AEO`, `#GEO`, `#attribution`, `#search query data`
 
 ---
 
-<a id="item-tech-news-4"></a>
-### [天问二号成功完成小行星 2016HO3 首次采样](https://www.globaltimes.cn/page/202612/1375665.shtml) ⭐️ 8.0/10
+<a id="item-aeo-geo-4"></a>
+### [ChatGPT 广告支持 GA4 数据导入](https://www.searchenginejournal.com/ga4-data-for-chatgpt-ads-what-openai-imports-from-your-property/600406/) ⭐️ 7.0/10
 
-天问二号探测器成功完成对小行星 2016HO3 的首次采样，获取了样本。这一成就标志着中国空间探索和行星科学研究的重大突破。采样过程中，探测器从距小行星表面 30 米处自主对准采样区，随后垂直下降，于 11 时 59 分触地，采样后顺利升空。
+OpenAI 的 ChatGPT Ads 现在允许广告商连接他们的 Google Analytics 4 \(GA4\) 属性，以便在 Ads Manager 中比较归因结果。连接后，OpenAI 将具有只读访问权限，并将从 GA4 属性导入汇总报告，包括购买收入和流量数据。该功能目前处于测试阶段，广告商需要联系他们的账户经理以获取早期访问权限。
 
-telegram · zaihuapd · 12月6日 07:39
+rss · Search Engine Journal · 12月7日 11:00
 
-**「背景」** 小行星 2016HO3 是迄今最小的采样目标天体，天问二号自 2026 年 7 月 1 日与其交会以来，已获取高分辨率图像、光谱和热辐射数据。
+**「背景」** 此功能的推出使广告商能够更好地了解他们的广告表现，并比较 ChatGPT Ads 和 GA4 的归因结果。之前，广告商需要手动比较这两种工具的数据。
 
-**「影响」** 这一成就对中国的空间探索和行星科学研究具有重要意义，未来天问二号计划在 2027 年 4 月启程返回地球前继续开展采样和科学探测。
+**「影响」** 此功能的推出将使广告商能够更好地优化他们的广告活动，并更准确地衡量他们的广告效果。广告商在连接 GA4 属性时，需要注意他们所分享的数据，并确保他们的组织已经提供了必要的通知和同意。
 
-**标签**: `#space exploration`, `#asteroid sampling`, `#planetary science`, `#Tianwen-2 spacecraft`
-
----
-
-<a id="item-tech-news-5"></a>
-### [谷歌 DeepMind 开源 Formal Papers](https://github.com/google-deepmind/formal-papers) ⭐️ 8.0/10
-
-谷歌 DeepMind 在 GitHub 开源了 Formal Papers，收录了 43 个仓库，包含近 2.8 万篇数学与计算机科学论文的 Lean 4 形式化代码。其中 1,109 篇论文被标注为“关键结论被证伪”，DeepMind 预计其中有错误，定理表述可能偏离原论文。
-
-telegram · zaihuapd · 12月7日 00:19
-
-**「背景」** Formal Papers 是谷歌 DeepMind 开源的形式化数学和计算机科学论文集合，使用 Lean 4 内核检查，提供了一个大规模形式化验证的资源。
-
-**「影响」** Formal Papers 的开源为数学和计算机科学论文的形式化验证提供了一个重要的资源，可能会帮助研究人员发现错误和偏差的定理表述。
-
-**标签**: `#artificial intelligence`, `#formal verification`, `#open source`
+**标签**: `#AEO`, `#GEO`, `#ChatGPT Ads`, `#GA4 Integration`, `#Attribution Modeling`
 
 ---
 
-<a id="item-tech-news-6"></a>
-### [苹果考虑为 AI 智能体打造应用商店](https://www.iclarified.com/104130/apple-considers-an-app-store-for-ai-agents-gurman) ⭐️ 8.0/10
+<a id="item-aeo-geo-5"></a>
+### [谷歌 AI 点击率低于普通结果，但某些页面类型除外](https://www.searchenginejournal.com/google-ai-ctr-vs-regular-ctr-by-page-type/600413/) ⭐️ 7.0/10
 
-苹果内部正在讨论为 AI 智能体创建应用商店的可能性，这可能允许将 AI 模型与 iPhone 应用捆绑在一起。据彭博社记者马克·古尔曼称，苹果考虑的设想包括用户下载 iPhone 应用时自动安装配套智能体。目前，iOS 27 已经内置了隐藏机制，可以在安装应用时添加 Siri 扩展，如“Ask ChatGPT”。
+根据 Siege Media 对 143 个网站的分析，谷歌的 AI 功能在中位网站的点击率低于普通结果，但在某些页面类型上，AI 链接的点击率更高，除首页外。分析发现，AI 概述和 AI 模式的中位点击率为 1.07%，而普通搜索结果的中位点击率为 1.46%。该分析还发现，首页是 AI 点击率低于普通结果的主要原因。
 
-telegram · zaihuapd · 12月7日 02:01
+rss · Search Engine Journal · 12月7日 06:30
 
-**「背景」** 苹果的 App Store 商业模式目前每年产生超过 200 亿美元的收入。随着 AI 技术的发展，苹果需要考虑如何将 AI 智能体融入其现有的商业模式中，以保持收入来源的稳定性。
+**「背景」** Siege Media 的分析基于 143 个网站的数据，这些数据来自其客户和合作伙伴的 portfolio，每个网站至少有 20,000 次 AI 展示。分析使用了谷歌搜索控制台的生成性 AI 报告和性能报告，比较了每个网站的 AI 点击率和普通点击率。
 
-**「影响」** 如果苹果成功创建 AI 智能体应用商店，可能会让开发者能够更容易地将 AI 模型集成到他们的应用中，从而提高应用的智能化水平和用户体验。同时，这也可能让苹果保持其在应用分发市场的主导地位，并继续从中获取大量收入。
+**「影响」** 该分析结果表明，网站的 AI 点击率可能被首页的低点击率所掩盖，因此，需要比较每个页面类型的 AI 点击率和普通点击率，以准确评估 AI 链接的表现。同时，分析还发现，AI 点击率在不同行业和页面类型上存在差异，需要进一步研究和分析。
 
-**标签**: `#Artificial Intelligence`, `#Apple`, `#App Store`
-
----
-
-<a id="item-tech-news-7"></a>
-### [谷歌智能竞价仅需 10 个成交订单即可学习](https://www.searchenginejournal.com/marvin-smart-bidding-can-learn-from-just-10-closed-deals-a-month/600389/) ⭐️ 7.0/10
-
-谷歌广告联络员 Ginny Marvin 表示，智能竞价可以从仅 10 个成交订单中学习，即使业务每月只关闭 10 个交易。该活动可以针对较早的步骤（如预订咨询）进行竞价，同时将这些销售作为次要转化进行跟踪。Marvin 建议至少需要 15 个转化才能选择主要目标，理想情况下该操作应在广告点击后 7 天内发生。
-
-rss · Search Engine Journal · 12月6日 21:33
-
-**「背景」** 谷歌智能竞价是一种可以帮助广告商优化广告竞价的功能，尤其适用于低量 B2B 账户。之前，谷歌曾建议至少需要 15 个转化才能选择主要目标，但 Marvin 的例子表明，即使只有 10 个成交订单，智能竞价也可以学习和优化。
-
-**「影响」** 这对广告商来说意味着，即使拥有低量的转化数据，智能竞价也可以帮助优化广告竞价。通过选择合适的主要目标和跟踪次要转化，广告商可以提高广告的有效性和转化率。
-
-**标签**: `#Google Ads`, `#Smart Bidding`, `#B2B Marketing`, `#Conversion Optimization`
+**标签**: `#AEO`, `#GEO`, `#CTR`, `#AI citations`
 
 ---
 
-## 财经新闻
+## SEO
 
-<a id="item-finance-news-1"></a>
-### [梅赛德斯-奔驰与劳方达成初步协议](https://media.mercedes-benz.com/en/article/60bb540f-35c5-4ce1-9e84-b194aa1b812f) ⭐️ 8.0/10
+<a id="item-seo-1"></a>
+### [SEO-skills v0.48.4 更新](https://github.com/everyinfra/seo-skills/releases/tag/v0.48.4) ⭐️ 7.0/10
 
-梅赛德斯-奔驰与劳方代表达成初步协议，保留德国全部工厂，员工每周无偿多工作 2.5 小时，公司将向德国整车组装和零部件工厂投资超过 70 亿欧元（约 76 亿美元）。
+SEO-skills v0.48.4 版本更新了 Search Console 生成式 AI 报告和指标，包括点击次数、平均点击率和展现率。该更新还包括其他几个变化，例如英国用户从 Search 生成式 AI 功能点进来的自然链接带有特定的参数，Preferred Sources 改名为 Favorites，Google 删除了 AI features 文档页等。
 
-telegram · zaihuapd · 12月6日 13:46
+github · xiaoxihexiaoyu · 12月7日 12:54
 
-**「背景」** 德国汽车制造模式面临挑战，传统商业模式失灵，公司面临高成本和低利润，双方达成协议避免了“双输”局面。
+**「背景」** Search Console 生成式 AI 报告是 Google 提供的用于分析网站搜索表现的工具。之前的版本中，该报告仅提供展现次数的数据，而新的更新添加了点击次数和平均点击率等指标。同时，其他几个变化也反映了 Google 在搜索和 AI 领域的不断更新和调整。
 
-**「影响」** 该协议将影响德国汽车行业的就业和产能，员工将面临每周无偿多工作 2.5 小时，但公司将保留德国全部工厂，避免大规模裁员和关厂。
+**「影响」** 网站所有者和 SEO 团队应该检查他们的 Search Console 报告，以了解新的指标和功能。同时，他们也应该更新自己的分析工具和日志，以识别来自 UK 用户的自然链接带有特定的参数。另外，网站所有者应该注意 Preferred Sources 的改名和 Google 删除 AI features 文档页等变化，以便更好地优化自己的网站。
 
-**标签**: `#automotive industry`, `#labor agreement`, `#economic policy`
-
----
-
-<a id="item-finance-news-2"></a>
-### [纳斯达克正式开启“23/5”交易模式](https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading?hl=zh-CN) ⭐️ 8.0/10
-
-纳斯达克正式启动每周 5 天、每天 23 小时交易模式，交易时间包括隔夜交易、盘前交易、常规交易、盘后交易和每日维护暂停。
-
-telegram · zaihuapd · 12月7日 02:41
-
-**「背景」** 纳斯达克此次调整使得 A 股和纳斯达克间有数小时的重叠交易时间，美股市场事件会影响 A 股，反之亦然。
-
-**「影响」** 此次调整可能对 A 股市场产生影响，因为美股市场事件会影响 A 股，反之亦然。
-
-**标签**: `#Nasdaq`, `#trading hours`, `#market regulation`
+**标签**: `#Search Console`, `#generative AI`, `#SEO tools`, `#analytics`
 
 ---
 {% endraw %}
