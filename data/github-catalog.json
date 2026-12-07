@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "description": "SEO / AEO / GEO GitHub watchlist. Horizon tracks releases from this list. mymybot loads the same list and calls the GitHub API for stars and the latest release.",
+  "sources": [
+    {
+      "owner": "elmohq",
+      "repo": "elmo",
+      "profile": "aeo-geo",
+      "focus": "AEO/GEO product releases"
+    },
+    {
+      "owner": "ansvisor",
+      "repo": "ansvisor",
+      "profile": "aeo-geo",
+      "focus": "AEO/GEO product releases"
+    },
+    {
+      "owner": "Canonry",
+      "repo": "canonry",
+      "profile": "aeo-geo",
+      "focus": "AEO/GEO product releases"
+    },
+    {
+      "owner": "limelit-co",
+      "repo": "open",
+      "profile": "aeo-geo",
+      "focus": "AEO/GEO product releases"
+    },
+    {
+      "owner": "mverab",
+      "repo": "eGEOagents",
+      "profile": "aeo-geo",
+      "focus": "GEO agent releases"
+    },
+    {
+      "owner": "Auriti-Labs",
+      "repo": "geo-optimizer-skill",
+      "profile": "aeo-geo",
+      "focus": "GEO optimizer skill"
+    },
+    {
+      "owner": "AKzar1el",
+      "repo": "mcp-geo",
+      "profile": "aeo-geo",
+      "focus": "GEO MCP server"
+    },
+    {
+      "owner": "literallydotdev",
+      "repo": "aeo",
+      "profile": "aeo-geo",
+      "focus": "AEO tool releases"
+    },
+    {
+      "owner": "zubair-trabzada",
+      "repo": "geo-seo-claude",
+      "profile": "aeo-geo",
+      "focus": "GEO-first skill for AI search visibility"
+    },
+    {
+      "owner": "yaojingang",
+      "repo": "GEORank",
+      "profile": "aeo-geo",
+      "focus": "Open-source GEO ranking platform"
+    },
+    {
+      "owner": "ankurmans",
+      "repo": "caldrin-search-oss",
+      "profile": "aeo-geo",
+      "focus": "Self-hosted SEO and AI-visibility platform"
+    },
+    {
+      "owner": "firecrawl",
+      "repo": "llmstxt-generator",
+      "profile": "aeo-geo",
+      "focus": "Generates llms.txt and llms-full.txt"
+    },
+    {
+      "owner": "PhialsBasement",
+      "repo": "LibreCrawl",
+      "profile": "seo",
+      "focus": "Open-source SEO crawler"
+    },
+    {
+      "owner": "Yoast",
+      "repo": "wordpress-seo",
+      "profile": "seo",
+      "focus": "Yoast SEO for WordPress"
+    },
+    {
+      "owner": "everyinfra",
+      "repo": "seo-skills",
+      "profile": "seo",
+      "focus": "Agent skills for SEO work"
+    },
+    {
+      "owner": "Illyism",
+      "repo": "seo-skills",
+      "profile": "seo",
+      "focus": "Agent skills for SEO work"
+    },
+    {
+      "owner": "every-app",
+      "repo": "open-seo",
+      "profile": "seo",
+      "focus": "Open-source alternative to Semrush and Ahrefs"
+    },
+    {
+      "owner": "AgriciDaniel",
+      "repo": "claude-seo",
+      "profile": "seo",
+      "focus": "Agent skill for technical SEO, schema, and audits"
+    },
+    {
+      "owner": "CorgiCorner",
+      "repo": "bisibility",
+      "profile": "seo",
+      "focus": "Self-hosted rank, keyword, and backlink tracking"
+    }
+  ]
+}

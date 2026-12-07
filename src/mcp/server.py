@@ -210,6 +210,30 @@ async def hz_score_items(
 
 
 @mcp.tool()
+def hz_inject_analysis(
+    run_id: str,
+    results: list[dict[str, Any]],
+    source_stage: str = "raw",
+    target_stage: str = "scored",
+    horizon_path: str | None = None,
+    config_path: str | None = None,
+) -> dict[str, Any]:
+    """Inject agent-produced analysis results into the scored stage."""
+
+    return _run_sync_tool(
+        "hz_inject_analysis",
+        lambda: service.inject_analysis(
+            run_id=run_id,
+            results=results,
+            source_stage=source_stage,
+            target_stage=target_stage,
+            horizon_path=horizon_path,
+            config_path=config_path,
+        ),
+    )
+
+
+@mcp.tool()
 async def hz_filter_items(
     run_id: str,
     threshold: float | None = None,

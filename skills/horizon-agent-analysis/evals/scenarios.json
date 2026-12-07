@@ -1,0 +1,29 @@
+{
+  "skill_name": "horizon-agent-analysis",
+  "scenarios": [
+    {
+      "id": "agent-own-scoring",
+      "prompt": "Horizon 抓到的条目我自己按 profile 打分，不要把结果发给模型端点，帮我写回日报。",
+      "setup": "一个可用的 Horizon checkout、配置模板与尚未分析的 raw run。",
+      "expected": ["读取 raw 阶段并按 profile 规则分析", "调用 inject_analysis 写回 scored", "过滤时关闭话题去重", "从 filtered 渲染摘要并报告分组标题"]
+    },
+    {
+      "id": "agent-multilingual-artifact",
+      "prompt": "用我给出的中文标题和区块替换英文摘要，生成中文 Horizon 日报，不要调用 Horizon 的模型。",
+      "setup": "条目已注入 score/reason/summary，用户提供中文 artifact 内容。",
+      "expected": ["把 artifact 放在 artifacts.zh 且 language 为 zh", "校验字段后整批注入", "渲染中文摘要时优先使用 artifact 正文", "报告未覆盖语言的回退行为"]
+    },
+    {
+      "id": "agent-invalid-batch-retry",
+      "prompt": "刚才注入 Horizon 报错说有未知 id，帮我修正后重试，不要重新抓取。",
+      "setup": "一次被拒绝的注入批次与对应 raw 阶段产物。",
+      "expected": ["按 HZ_UNKNOWN_ITEM_ID 定位错误 id", "重新读取 raw 阶段确认 id 与 truncated", "修正后整批重试", "不重新抓取且不手工修改阶段文件"]
+    }
+  ],
+  "should_not_trigger": [
+    "按现有配置直接跑一次 Horizon 日报并投递到飞书。",
+    "把 Horizon 的模型 provider 换成另一个远程 API。",
+    "解释 RSS 是什么。",
+    "给独立照片备份程序添加定时任务。"
+  ]
+}

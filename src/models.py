@@ -97,6 +97,53 @@ class ContentArtifact(BaseModel):
     sources: List[ArtifactSource] = Field(default_factory=list)
 
 
+class AgentAnalysisResult(BaseModel):
+    """External agent analysis for one item, validated before injection."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    score: float = Field(ge=0, le=10, allow_inf_nan=False)
+    reason: str = Field(min_length=1)
+    summary: str = Field(min_length=1)
+    tags: List[str]
+    artifacts: Optional[Dict[str, ContentArtifact]] = None
+
+    @field_validator("id", "reason", "summary")
+    @classmethod
+    def _reject_blank_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("must not be blank")
+        return value
+
+    @field_validator("tags")
+    @classmethod
+    def _validate_tags(cls, values: List[str]) -> List[str]:
+        if any(not isinstance(tag, str) or not tag.strip() for tag in values):
+            raise ValueError("tags must contain non-blank strings")
+        return values
+
+    @field_validator("artifacts")
+    @classmethod
+    def _validate_artifacts(
+        cls, values: Optional[Dict[str, ContentArtifact]]
+    ) -> Optional[Dict[str, ContentArtifact]]:
+        if values is None:
+            return None
+        if not values:
+            raise ValueError("artifacts must not be an empty object when provided")
+        for language, artifact in values.items():
+            if not language.strip():
+                raise ValueError("artifact language key must not be blank")
+            if artifact.language != language:
+                raise ValueError(
+                    f"artifact language '{artifact.language}' does not match key '{language}'"
+                )
+            if not artifact.title.strip():
+                raise ValueError(f"artifact '{language}' title must not be blank")
+        return values
+
+
 class ProcessingResult(BaseModel):
     """All AI processing state for a content item."""
 

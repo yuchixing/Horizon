@@ -10,12 +10,21 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from pydantic import ValidationError
 from rich.console import Console
 
 from ..ai.summarizer import DailySummarizer
 from ..ai.errors import AIProviderUnavailableError
 from ..collection_window import collection_hours
-from ..models import AIProvider, Config, ContentItem
+from ..models import (
+    AIProvider,
+    AgentAnalysisResult,
+    ClassificationResult,
+    Config,
+    ContentAnalysis,
+    ContentItem,
+    ProcessingResult,
+)
 from ..orchestrator import HorizonOrchestrator
 from ..processing import ProfileRegistry
 from .errors import HorizonMcpError
@@ -98,6 +107,8 @@ class PipelineContext:
 
 class HorizonPipelineService:
     """High-level staged pipeline service."""
+
+    MAX_INJECTION_RESULTS = 1000
 
     def __init__(
         self,
@@ -419,6 +430,155 @@ class HorizonPipelineService:
             "selected": len(selected),
             "score_distribution": self._score_distribution(scored_items),
             "artifact": str((self.run_store.run_dir(run_id) / "scored_items.json").resolve()),
+            "meta": meta,
+        }
+
+    def inject_analysis(
+        self,
+        run_id: str,
+        results: list[dict[str, Any]],
+        source_stage: str = "raw",
+        target_stage: str = "scored",
+        horizon_path: str | None = None,
+        config_path: str | None = None,
+    ) -> dict[str, Any]:
+        """Write agent-produced analysis into a stage without calling any model."""
+
+        if not isinstance(results, list):
+            raise HorizonMcpError(
+                code="HZ_INVALID_INPUT",
+                message="results must be a JSON array.",
+            )
+        if len(results) > self.MAX_INJECTION_RESULTS:
+            raise HorizonMcpError(
+                code="HZ_BATCH_TOO_LARGE",
+                message=f"A single injection accepts at most {self.MAX_INJECTION_RESULTS} results.",
+                details={"count": len(results), "limit": self.MAX_INJECTION_RESULTS},
+            )
+        if source_stage == target_stage:
+            raise HorizonMcpError(
+                code="HZ_INVALID_INPUT",
+                message="source_stage and target_stage must differ so the source is preserved.",
+                details={"source_stage": source_stage, "target_stage": target_stage},
+            )
+        if target_stage != "scored":
+            raise HorizonMcpError(
+                code="HZ_INVALID_STAGE",
+                message="injection target_stage must be 'scored'.",
+                details={"target_stage": target_stage},
+            )
+
+        items, ctx = self._load_stage_items(
+            run_id=run_id,
+            stage=source_stage,
+            horizon_path=horizon_path,
+            config_path=config_path,
+        )
+        by_id: dict[str, ContentItem] = {}
+        for item in items:
+            if item.id in by_id:
+                raise HorizonMcpError(
+                    code="HZ_DUPLICATE_SOURCE_ID",
+                    message="source stage contains duplicate item ids.",
+                    details={"ids": [item.id]},
+                )
+            by_id[item.id] = item
+
+        parsed: list[AgentAnalysisResult] = []
+        field_errors: list[dict[str, Any]] = []
+        for index, raw in enumerate(results):
+            if not isinstance(raw, dict):
+                field_errors.append(
+                    {
+                        "index": index,
+                        "loc": ["results", index],
+                        "type": "model_type",
+                    }
+                )
+                continue
+            try:
+                parsed.append(AgentAnalysisResult.model_validate(raw))
+            except ValidationError as exc:
+                for error in exc.errors(include_input=False, include_context=False, include_url=False):
+                    field_errors.append(
+                        {
+                            "index": index,
+                            "loc": ["results", index, *[str(part) for part in error["loc"]]],
+                            "type": error["type"],
+                        }
+                    )
+        if field_errors:
+            raise HorizonMcpError(
+                code="HZ_INVALID_ANALYSIS",
+                message="Agent analysis results failed field validation.",
+                details={"fields": field_errors},
+            )
+
+        seen: set[str] = set()
+        duplicate_ids: list[str] = []
+        for result in parsed:
+            if result.id in seen and result.id not in duplicate_ids:
+                duplicate_ids.append(result.id)
+            seen.add(result.id)
+        if duplicate_ids:
+            raise HorizonMcpError(
+                code="HZ_DUPLICATE_ITEM_ID",
+                message="Agent results contain duplicate item ids.",
+                details={"ids": duplicate_ids},
+            )
+        unknown_ids = [result.id for result in parsed if result.id not in by_id]
+        if unknown_ids:
+            raise HorizonMcpError(
+                code="HZ_UNKNOWN_ITEM_ID",
+                message="Agent results reference ids absent from the source stage.",
+                details={"ids": unknown_ids},
+            )
+
+        processing = getattr(ctx.config, "processing", None)
+        default_profile = getattr(processing, "default_profile", None) or "tech-news"
+        updated: list[ContentItem] = []
+        for result in parsed:
+            source = by_id[result.id]
+            profile = source.profile
+            if isinstance(profile, list):
+                profile = profile[0] if profile else None
+            profile = profile or default_profile
+            candidate = source.model_copy(deep=True)
+            candidate.processing = ProcessingResult(
+                classification=ClassificationResult(
+                    profile=profile,
+                    method="source_override",
+                ),
+                analysis=ContentAnalysis(
+                    score=result.score,
+                    reason=result.reason,
+                    summary=result.summary,
+                    tags=list(result.tags),
+                ),
+                artifacts=dict(result.artifacts or {}),
+            )
+            updated.append(ContentItem.model_validate(candidate.model_dump(mode="json")))
+
+        artifact_path = self.run_store.save_items(run_id, target_stage, items_to_dicts(updated))
+        meta_updates: dict[str, Any] = {
+            "injected_count": len(updated),
+            "injection_source_stage": source_stage,
+            "injection_target_stage": target_stage,
+            "injected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        if getattr(ctx, "horizon_path", None):
+            meta_updates["horizon_path"] = str(ctx.horizon_path)
+        if getattr(ctx, "config_path", None):
+            meta_updates["config_path"] = str(ctx.config_path)
+        meta = self.run_store.update_meta(run_id, meta_updates)
+        return {
+            "run_id": run_id,
+            "injected": len(updated),
+            "source_stage": source_stage,
+            "target_stage": target_stage,
+            "profiles": sorted({item.processing.classification.profile for item in updated if item.processing}),
+            "score_distribution": self._score_distribution(updated),
+            "artifact": str(artifact_path.resolve()),
             "meta": meta,
         }
 

@@ -271,9 +271,11 @@ def test_appends_profiles_missing_from_configured_order() -> None:
     assert config.digest.profile_order == [
         "tech-news",
         "tech-blog",
+        "aeo-geo",
         "ai-creator",
         "finance-news",
         "flightsim-news",
+        "seo",
     ]
 
 
