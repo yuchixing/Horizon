@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T02:39:44Z",
-  "live": false,
+  "updatedAt": "2026-12-08T03:13:31Z",
+  "live": true,
   "groups": [
     {
       "id": "aeo-geo",
@@ -11,71 +11,71 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "814",
+          "release": "v0.8.1",
+          "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.1"
         },
         {
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "268",
+          "release": "v0.4.0",
+          "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
         {
           "name": "Canonry/canonry",
           "href": "https://github.com/Canonry/canonry",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "226",
+          "release": "v7.50.0",
+          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/v7.50.0"
         },
         {
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "470",
+          "release": "v0.1.0-rc.15",
+          "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
         {
           "name": "mverab/eGEOagents",
           "href": "https://github.com/mverab/eGEOagents",
           "focus": "GEO agent releases",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "223",
+          "release": "v2.4.0",
+          "releaseHref": "https://github.com/mverab/eGEOagents/releases/tag/v2.4.0"
         },
         {
           "name": "Auriti-Labs/geo-optimizer-skill",
           "href": "https://github.com/Auriti-Labs/geo-optimizer-skill",
           "focus": "GEO optimizer skill",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "1.5k",
+          "release": "v4.31.1",
+          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.31.1"
         },
         {
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "60",
+          "release": "v0.4.0",
+          "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
         {
           "name": "literallydotdev/aeo",
           "href": "https://github.com/literallydotdev/aeo",
           "focus": "AEO tool releases",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "23",
+          "release": "v0.4.11",
+          "releaseHref": "https://github.com/literallydotdev/aeo/releases/tag/v0.4.11"
         },
         {
           "name": "zubair-trabzada/geo-seo-claude",
           "href": "https://github.com/zubair-trabzada/geo-seo-claude",
           "focus": "GEO-first skill for AI search visibility",
-          "starsLabel": "—",
+          "starsLabel": "12k",
           "release": null,
           "releaseHref": null
         },
@@ -83,23 +83,23 @@
           "name": "yaojingang/GEORank",
           "href": "https://github.com/yaojingang/GEORank",
           "focus": "Open-source GEO ranking platform",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "562",
+          "release": "v1.3.0",
+          "releaseHref": "https://github.com/yaojingang/GEORank/releases/tag/v1.3.0"
         },
         {
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "557",
+          "release": "v0.1.27",
+          "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
         {
           "name": "firecrawl/llmstxt-generator",
           "href": "https://github.com/firecrawl/llmstxt-generator",
           "focus": "Generates llms.txt and llms-full.txt",
-          "starsLabel": "—",
+          "starsLabel": "540",
           "release": null,
           "releaseHref": null
         }
@@ -113,57 +113,57 @@
           "name": "PhialsBasement/LibreCrawl",
           "href": "https://github.com/PhialsBasement/LibreCrawl",
           "focus": "Open-source SEO crawler",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "1.2k",
+          "release": "v2.72",
+          "releaseHref": "https://github.com/PhialsBasement/LibreCrawl/releases/tag/v2.72"
         },
         {
           "name": "Yoast/wordpress-seo",
           "href": "https://github.com/Yoast/wordpress-seo",
           "focus": "Yoast SEO for WordPress",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "2k",
+          "release": "29.0",
+          "releaseHref": "https://github.com/Yoast/wordpress-seo/releases/tag/29.0"
         },
         {
           "name": "everyinfra/seo-skills",
           "href": "https://github.com/everyinfra/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "1.2k",
+          "release": "v0.48.4",
+          "releaseHref": "https://github.com/everyinfra/seo-skills/releases/tag/v0.48.4"
         },
         {
           "name": "Illyism/seo-skills",
           "href": "https://github.com/Illyism/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "2.3k",
+          "release": "v1.5.0",
+          "releaseHref": "https://github.com/Illyism/seo-skills/releases/tag/v1.5.0"
         },
         {
           "name": "every-app/open-seo",
           "href": "https://github.com/every-app/open-seo",
           "focus": "Open-source alternative to Semrush and Ahrefs",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "30k",
+          "release": "v0.1.34",
+          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.34"
         },
         {
           "name": "AgriciDaniel/claude-seo",
           "href": "https://github.com/AgriciDaniel/claude-seo",
           "focus": "Agent skill for technical SEO, schema, and audits",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "35k",
+          "release": "v2.7.1",
+          "releaseHref": "https://github.com/AgriciDaniel/claude-seo/releases/tag/v2.7.1"
         },
         {
           "name": "CorgiCorner/bisibility",
           "href": "https://github.com/CorgiCorner/bisibility",
           "focus": "Self-hosted rank, keyword, and backlink tracking",
-          "starsLabel": "—",
-          "release": null,
-          "releaseHref": null
+          "starsLabel": "604",
+          "release": "v0.51.0",
+          "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.51.0"
         }
       ]
     }
