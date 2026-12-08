@@ -27,8 +27,10 @@ read `result.items` and inspect `result.status` / `result.failures`.
 
 Uses the [Firebase HN API](https://hacker-news.firebaseio.com/v0):
 
-- `GET /topstories.json` — fetches top story IDs
+- `GET /topstories.json` — fetches top story IDs when `queries` is empty
 - `GET /item/{id}.json` — fetches story/comment details
+
+When `queries` is set, titles are searched through the Algolia HN API instead of the front page. Each query is matched as a phrase, and a story found by more than one query is fetched once.
 
 Stories and their comments are fetched concurrently. For each story, the top 5 comments are included (deleted/dead comments excluded, HTML stripped, truncated at 500 chars).
 
@@ -43,8 +45,9 @@ Stories and their comments are fetched concurrently. For each story, the top 5 c
 }
 ```
 
-- `fetch_top_stories` — number of top story IDs to fetch
+- `fetch_top_stories` — front-page IDs to fetch, or hits per query when `queries` is set
 - `min_score` — minimum HN points to include a story
+- `queries` — optional title phrases such as `"SEO"`. Empty keeps the front page.
 - `category` — optional tag for balanced digest grouping
 
 **Extracted data**: title, URL (falls back to HN discussion URL), author, score, comment count, top comment text, and category.

@@ -450,11 +450,14 @@ for validation and fallback rules.
       "enabled": true,
       "fetch_top_stories": 30,
       "min_score": 100,
+      "queries": [],
       "category": "tech"
     }
   }
 }
 ```
+
+An empty `queries` list reads the front page. A list such as `["SEO", "AEO"]` searches story titles for those phrases instead.
 
 ### RSS Feeds
 
