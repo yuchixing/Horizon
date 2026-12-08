@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T07:29:18Z",
+  "updatedAt": "2026-12-08T15:24:46Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "816",
+          "starsLabel": "825",
           "release": "v0.8.1",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.1"
         },
@@ -35,7 +35,7 @@
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "470",
+          "starsLabel": "472",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -59,7 +59,7 @@
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "60",
+          "starsLabel": "59",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -83,7 +83,7 @@
           "name": "yaojingang/GEORank",
           "href": "https://github.com/yaojingang/GEORank",
           "focus": "Open-source GEO ranking platform",
-          "starsLabel": "561",
+          "starsLabel": "562",
           "release": "v1.3.0",
           "releaseHref": "https://github.com/yaojingang/GEORank/releases/tag/v1.3.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "566",
+          "starsLabel": "595",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
