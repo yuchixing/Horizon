@@ -27,6 +27,7 @@ from .model import (
 GITHUB_GRAPHQL = "https://api.github.com/graphql"
 GITHUB_SEARCH = "https://api.github.com/search/issues"
 HN_SEARCH = "https://hn.algolia.com/api/v1/search_by_date"
+PULLPUSH_SEARCH = "https://api.pullpush.io/reddit/search/submission/"
 REDDIT_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -35,7 +36,7 @@ REDDIT_UA = (
 GROUP_ORDER = ("aeo-geo", "seo")
 GROUP_TITLES = {"aeo-geo": "AEO / GEO", "seo": "SEO"}
 WINDOW = timedelta(hours=3)
-MAX_PAGES = 3
+MAX_PAGES = 4
 SEARCH_ATTEMPTS = 2
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 
@@ -285,7 +286,7 @@ async def fetch_github_hits(
                 fetched = 0
                 for page in range(1, MAX_PAGES + 1):
                     params: dict[str, Any] = {
-                        "q": f"{phrase_query} in:title,body {created}",
+                        "q": f"{phrase_query} in:title {created}",
                         "sort": "created",
                         "order": "desc",
                         "per_page": 100,
@@ -411,6 +412,34 @@ def _reddit_rss_hits(
     return hits
 
 
+def _reddit_pullpush_hits(
+    payload: dict[str, Any],
+    subreddit: str,
+    start: datetime,
+    now: datetime,
+    config: HeatConfig,
+) -> list[Hit]:
+    """Map PullPush archive submissions into the same Hit shape as Reddit JSON."""
+    hits: list[Hit] = []
+    for item in payload.get("data") or []:
+        if not isinstance(item, dict):
+            continue
+        created = item.get("created_utc")
+        post_id = item.get("id")
+        if not isinstance(created, (int, float)) or not post_id:
+            continue
+        seen_at = datetime.fromtimestamp(created, tz=timezone.utc)
+        if seen_at < start or seen_at > now:
+            continue
+        title = item.get("title") or ""
+        body = item.get("selftext") or ""
+        for term in config.terms:
+            if not accept_text(title, body, subreddit, term, config):
+                continue
+            hits.append(Hit("reddit", term.id, f"reddit:{post_id}:{term.id}", seen_at))
+    return hits
+
+
 async def fetch_reddit_hits(
     client: httpx.AsyncClient,
     config: HeatConfig,
@@ -440,7 +469,26 @@ async def fetch_reddit_hits(
                 )
                 rss_failed = _status_from_response(rss)
                 if rss_failed:
-                    return "blocked", []
+                    # Last resort: PullPush mirrors public Reddit submissions and
+                    # is not subject to Reddit's Actions-IP rate limit.
+                    pull = await _get_retry(
+                        client,
+                        PULLPUSH_SEARCH,
+                        params={
+                            "subreddit": subreddit,
+                            "after": int(start.timestamp()),
+                            "before": int(now.timestamp()),
+                            "size": 100,
+                        },
+                        headers={"User-Agent": REDDIT_UA},
+                    )
+                    if _status_from_response(pull):
+                        return "blocked", []
+                    try:
+                        hits.extend(_reddit_pullpush_hits(pull.json(), subreddit, start, now, config))
+                    except ValueError:
+                        return "error", []
+                    continue
                 parsed = _reddit_rss_hits(rss.text, subreddit, start, now, config)
                 if parsed is None:
                     return "error", []

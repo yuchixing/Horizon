@@ -173,3 +173,23 @@ def test_reddit_falls_back_to_atom_when_json_is_blocked():
     status, hits = asyncio.run(fetch_reddit_hits(client, config(), now))
     assert status == "ok"
     assert any(hit.observation_id.startswith("reddit:abc123:") for hit in hits)
+
+
+def test_reddit_falls_back_to_pullpush_when_json_and_rss_are_blocked():
+    payload = {
+        "data": [
+            {
+                "id": "abc789",
+                "title": "SEO tips",
+                "selftext": "search engine optimization",
+                "created_utc": datetime(2026, 12, 8, 3, 30, tzinfo=timezone.utc).timestamp(),
+            }
+        ]
+    }
+    now = datetime(2026, 12, 8, 4, 5, tzinfo=timezone.utc)
+    client = _FakeClient(
+        httpx.Response(403), httpx.Response(403), httpx.Response(200, json=payload)
+    )
+    status, hits = asyncio.run(fetch_reddit_hits(client, config(), now))
+    assert status == "ok"
+    assert any(hit.observation_id.startswith("reddit:abc789:") for hit in hits)
