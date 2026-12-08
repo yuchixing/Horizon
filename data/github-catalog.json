@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-07",
-  "description": "SEO / AEO / GEO GitHub watchlist. Horizon tracks releases from this list. mymybot loads the same list and calls the GitHub API for stars and the latest release.",
+  "description": "SEO / AEO / GEO GitHub watchlist. Horizon reads this list, fetches stars and the latest release, and publishes data/github-board.json.",
   "sources": [
     {
       "owner": "elmohq",

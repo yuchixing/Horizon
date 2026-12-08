@@ -197,8 +197,9 @@
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 50,
+      "fetch_top_stories": 8,
+      "min_score": 1,
+      "queries": ["SEO", "AEO", "GEO", "AI search", "Google Search", "llms.txt"],
       "category": "seo",
       "profile": ["seo", "aeo-geo"]
     },
@@ -285,6 +286,16 @@
         },
         {
           "subreddit": "TechSEO",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 2,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
+        },
+        {
+          "subreddit": "localseo",
           "enabled": true,
           "sort": "top",
           "time_filter": "day",

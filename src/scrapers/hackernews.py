@@ -12,6 +12,7 @@ from ..models import ContentItem, SourceType, HackerNewsConfig
 
 # Max top-level comments to fetch per story
 TOP_COMMENTS_LIMIT = 5
+ALGOLIA_SEARCH = "https://hn.algolia.com/api/v1/search_by_date"
 
 
 def _html_text(value: str) -> str:
@@ -36,22 +37,68 @@ class HackerNewsScraper(BaseScraper):
         if not self.config.get("enabled", True):
             return result
 
-        try:
-            response = await self.client.get(f"{self.base_url}/topstories.json")
-            response.raise_for_status()
-            story_ids = response.json()
-
-            if not isinstance(story_ids, list):
-                raise ValueError("Hacker News returned an invalid story list")
-        except Exception as exc:
-            result.fail("topstories", exc)
-            return result
+        queries = [query.strip() for query in self.config.get("queries") or [] if query.strip()]
+        if queries:
+            story_ids = await self._search_story_ids(result, queries, since)
+        else:
+            try:
+                response = await self.client.get(f"{self.base_url}/topstories.json")
+                response.raise_for_status()
+                story_ids = response.json()
+                if not isinstance(story_ids, list):
+                    raise ValueError("Hacker News returned an invalid story list")
+                story_ids = story_ids[:self.config.get("fetch_top_stories", 30)]
+            except Exception as exc:
+                result.fail("topstories", exc)
+                return result
 
         await asyncio.gather(*(
             result.collect(f"story:{story_id}", self._fetch_story_item(story_id, since))
-            for story_id in story_ids[:self.config.get("fetch_top_stories", 30)]
+            for story_id in story_ids
         ))
         return result
+
+    async def _search_story_ids(self, result: FetchResult, queries: List[str], since: datetime) -> List[int]:
+        """Title search. The same story reached by two queries is fetched once."""
+        seen: set[int] = set()
+        story_ids: List[int] = []
+        for query in queries:
+            try:
+                found = await self._search_query(query, since)
+            except Exception as exc:
+                result.fail(f"query:{query}", exc)
+                continue
+            for story_id in found:
+                if story_id in seen:
+                    continue
+                seen.add(story_id)
+                story_ids.append(story_id)
+        return story_ids
+
+    async def _search_query(self, query: str, since: datetime) -> List[int]:
+        since_ts = int(since.timestamp())
+        min_score = int(self.config.get("min_score", 100))
+        response = await self.client.get(
+            ALGOLIA_SEARCH,
+            params={
+                "query": f'"{query}"',
+                "tags": "story",
+                "hitsPerPage": self.config.get("fetch_top_stories", 30),
+                "advancedSyntax": "true",
+                "restrictSearchableAttributes": "title",
+                "numericFilters": f"created_at_i>{since_ts},points>={min_score}",
+            },
+        )
+        response.raise_for_status()
+        hits = response.json().get("hits")
+        if not isinstance(hits, list):
+            raise ValueError("Hacker News search returned an invalid hit list")
+        story_ids = []
+        for hit in hits:
+            object_id = hit.get("objectID") if isinstance(hit, dict) else None
+            if isinstance(object_id, str) and object_id.isdigit():
+                story_ids.append(int(object_id))
+        return story_ids
 
     async def _fetch_story_item(self, story_id: int, since: datetime) -> List[ContentItem]:
         story = await self._fetch_story(story_id)

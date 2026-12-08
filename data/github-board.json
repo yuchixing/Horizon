@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T02:39:44Z",
+  "live": false,
+  "groups": [
+    {
+      "id": "aeo-geo",
+      "title": "AEO / GEO",
+      "repos": [
+        {
+          "name": "elmohq/elmo",
+          "href": "https://github.com/elmohq/elmo",
+          "focus": "AEO/GEO product releases",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "ansvisor/ansvisor",
+          "href": "https://github.com/ansvisor/ansvisor",
+          "focus": "AEO/GEO product releases",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "Canonry/canonry",
+          "href": "https://github.com/Canonry/canonry",
+          "focus": "AEO/GEO product releases",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "limelit-co/open",
+          "href": "https://github.com/limelit-co/open",
+          "focus": "AEO/GEO product releases",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "mverab/eGEOagents",
+          "href": "https://github.com/mverab/eGEOagents",
+          "focus": "GEO agent releases",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "Auriti-Labs/geo-optimizer-skill",
+          "href": "https://github.com/Auriti-Labs/geo-optimizer-skill",
+          "focus": "GEO optimizer skill",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "AKzar1el/mcp-geo",
+          "href": "https://github.com/AKzar1el/mcp-geo",
+          "focus": "GEO MCP server",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "literallydotdev/aeo",
+          "href": "https://github.com/literallydotdev/aeo",
+          "focus": "AEO tool releases",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "zubair-trabzada/geo-seo-claude",
+          "href": "https://github.com/zubair-trabzada/geo-seo-claude",
+          "focus": "GEO-first skill for AI search visibility",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "yaojingang/GEORank",
+          "href": "https://github.com/yaojingang/GEORank",
+          "focus": "Open-source GEO ranking platform",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "ankurmans/caldrin-search-oss",
+          "href": "https://github.com/ankurmans/caldrin-search-oss",
+          "focus": "Self-hosted SEO and AI-visibility platform",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "firecrawl/llmstxt-generator",
+          "href": "https://github.com/firecrawl/llmstxt-generator",
+          "focus": "Generates llms.txt and llms-full.txt",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "title": "SEO",
+      "repos": [
+        {
+          "name": "PhialsBasement/LibreCrawl",
+          "href": "https://github.com/PhialsBasement/LibreCrawl",
+          "focus": "Open-source SEO crawler",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "Yoast/wordpress-seo",
+          "href": "https://github.com/Yoast/wordpress-seo",
+          "focus": "Yoast SEO for WordPress",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "everyinfra/seo-skills",
+          "href": "https://github.com/everyinfra/seo-skills",
+          "focus": "Agent skills for SEO work",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "Illyism/seo-skills",
+          "href": "https://github.com/Illyism/seo-skills",
+          "focus": "Agent skills for SEO work",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "every-app/open-seo",
+          "href": "https://github.com/every-app/open-seo",
+          "focus": "Open-source alternative to Semrush and Ahrefs",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "AgriciDaniel/claude-seo",
+          "href": "https://github.com/AgriciDaniel/claude-seo",
+          "focus": "Agent skill for technical SEO, schema, and audits",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        },
+        {
+          "name": "CorgiCorner/bisibility",
+          "href": "https://github.com/CorgiCorner/bisibility",
+          "focus": "Self-hosted rank, keyword, and backlink tracking",
+          "starsLabel": "—",
+          "release": null,
+          "releaseHref": null
+        }
+      ]
+    }
+  ]
+}

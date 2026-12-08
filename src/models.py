@@ -319,11 +319,15 @@ class GitHubSourceConfig(BaseModel):
 
 
 class HackerNewsConfig(BaseModel):
-    """Hacker News configuration."""
+    """Hacker News configuration.
+
+    ``queries`` searches story titles. An empty list keeps the front page.
+    """
 
     enabled: bool = True
     fetch_top_stories: int = 30
     min_score: int = 100
+    queries: List[str] = Field(default_factory=list)
     category: Optional[str] = None
     profile: ProfileRoute = None
 

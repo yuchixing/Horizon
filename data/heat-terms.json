@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "reddit": ["SEO", "bigseo", "TechSEO", "localseo"],
+  "lexicon": [
+    "search engine optimization",
+    "serp",
+    "schema markup",
+    "sitemap",
+    "robots.txt",
+    "answer engine",
+    "generative engine",
+    "ai overview",
+    "perplexity",
+    "citation"
+  ],
+  "denylist": [
+    "geojson",
+    "geospatial",
+    "geopandas",
+    "postgis",
+    "openlayers",
+    "leaflet",
+    "geoserver",
+    "geography"
+  ],
+  "terms": [
+    {
+      "id": "seo",
+      "label": "SEO",
+      "phrases": ["SEO", "search engine optimization"],
+      "selfScoped": true
+    },
+    {
+      "id": "aeo",
+      "label": "AEO",
+      "phrases": ["AEO", "answer engine optimization", "answer engine"],
+      "selfScoped": true
+    },
+    {
+      "id": "geo",
+      "label": "GEO",
+      "phrases": ["generative engine optimization", "generative engine"],
+      "selfScoped": true
+    }
+  ]
+}

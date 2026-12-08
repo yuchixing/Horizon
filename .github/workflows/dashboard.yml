@@ -1,0 +1,44 @@
+name: Dashboard data
+
+on:
+  schedule:
+    # UTC minute 5. Hour buckets in the published file use Asia/Shanghai.
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Publish heat and GitHub board
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run horizon-board
+
+      - name: Commit dashboard files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/heat.json data/github-board.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update dashboard heat and GitHub board"
+          git push

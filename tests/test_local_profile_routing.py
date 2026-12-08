@@ -21,6 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "data" / "config.github.json"
 
 
+def _route_set(route):
+    if route is None:
+        return set()
+    if isinstance(route, str):
+        return {route}
+    return set(route)
+
+
 def _load_config():
     raw = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     config = Config.model_validate(raw)
@@ -68,16 +76,24 @@ def test_github_catalog_matches_enabled_sources():
 
 def test_all_enabled_sources_use_focused_profiles():
     config, _ = _load_config()
+    focused = {"aeo-geo", "seo"}
     enabled_sources = [
         source
         for source in [*config.sources.github, *config.sources.rss]
         if source.enabled
     ]
     assert enabled_sources
-    assert {source.profile for source in enabled_sources} == {"aeo-geo", "seo"}
+    assert {source.profile for source in enabled_sources} == focused
     assert config.processing.default_profile == "aeo-geo"
-    assert not config.sources.hackernews.enabled
-    assert not config.sources.reddit.enabled
+
+    assert config.sources.hackernews.enabled
+    assert _route_set(config.sources.hackernews.profile) <= focused
+    assert config.sources.reddit.enabled
+    assert all(
+        _route_set(subreddit.profile) <= focused
+        for subreddit in config.sources.reddit.subreddits
+        if subreddit.enabled
+    )
     assert not config.sources.telegram.enabled
 
 
