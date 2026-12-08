@@ -196,10 +196,11 @@
       }
     ],
     "hackernews": {
-      "enabled": false,
+      "enabled": true,
       "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
+      "min_score": 50,
+      "category": "seo",
+      "profile": ["seo", "aeo-geo"]
     },
     "rss": [
       {
@@ -260,29 +261,41 @@
       }
     ],
     "reddit": {
-      "enabled": false,
+      "enabled": true,
       "subreddits": [
         {
-          "subreddit": "MachineLearning",
+          "subreddit": "SEO",
           "enabled": true,
-          "sort": "hot",
+          "sort": "top",
           "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
+          "fetch_limit": 8,
+          "min_score": 5,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
         },
         {
-          "subreddit": "LocalLLaMA",
+          "subreddit": "bigseo",
           "enabled": true,
-          "sort": "hot",
+          "sort": "top",
           "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
+          "fetch_limit": 8,
+          "min_score": 3,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
+        },
+        {
+          "subreddit": "TechSEO",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 2,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
         }
       ],
       "users": [],
-      "fetch_comments": 10
+      "fetch_comments": 5
     },
     "telegram": {
       "enabled": false,
