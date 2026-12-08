@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -35,6 +36,8 @@ GROUP_ORDER = ("aeo-geo", "seo")
 GROUP_TITLES = {"aeo-geo": "AEO / GEO", "seo": "SEO"}
 WINDOW = timedelta(hours=3)
 MAX_PAGES = 3
+SEARCH_ATTEMPTS = 2
+RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 
 def dumps(payload: dict[str, Any]) -> str:
@@ -249,6 +252,23 @@ def _status_from_response(response: httpx.Response) -> str | None:
     return None
 
 
+async def _get_retry(
+    client: httpx.AsyncClient,
+    url: str,
+    *,
+    headers: dict[str, str] | None = None,
+    params: dict[str, Any] | None = None,
+    attempts: int = SEARCH_ATTEMPTS,
+) -> httpx.Response:
+    """Retry transient HTTP failures with a short backoff."""
+    for attempt in range(attempts):
+        response = await client.get(url, headers=headers, params=params)
+        if response.status_code not in RETRY_STATUSES or attempt + 1 == attempts:
+            return response
+        await asyncio.sleep(0.5 * (attempt + 1))
+    raise RuntimeError("unreachable retry loop")
+
+
 async def fetch_github_hits(
     client: httpx.AsyncClient,
     config: HeatConfig,
@@ -264,21 +284,27 @@ async def fetch_github_hits(
             for phrase_query in phrase_queries(term.phrases):
                 fetched = 0
                 for page in range(1, MAX_PAGES + 1):
-                    response = await client.get(
-                        GITHUB_SEARCH,
-                        headers=github_headers(token),
-                        params={
-                            "q": f"{phrase_query} in:title,body {created}",
-                            "sort": "created",
-                            "order": "desc",
-                            "per_page": 100,
-                            "page": page,
-                        },
-                    )
-                    failed = _status_from_response(response)
-                    if failed:
-                        return failed, []
-                    payload = response.json()
+                    params: dict[str, Any] = {
+                        "q": f"{phrase_query} in:title,body {created}",
+                        "sort": "created",
+                        "order": "desc",
+                        "per_page": 100,
+                        "page": page,
+                    }
+                    payload: dict[str, Any] | None = None
+                    for attempt in range(SEARCH_ATTEMPTS):
+                        response = await _get_retry(
+                            client, GITHUB_SEARCH, headers=github_headers(token), params=params
+                        )
+                        failed = _status_from_response(response)
+                        if failed:
+                            return failed, []
+                        payload = response.json()
+                        if not payload.get("incomplete_results"):
+                            break
+                        if attempt + 1 < SEARCH_ATTEMPTS:
+                            await asyncio.sleep(0.5 * (attempt + 1))
+                    assert payload is not None
                     if payload.get("incomplete_results"):
                         incomplete = True
                     items = payload.get("items") or []
@@ -346,6 +372,45 @@ async def fetch_hackernews_hits(
     return "ok", hits
 
 
+ATOM_NS = {"a": "http://www.w3.org/2005/Atom"}
+
+
+def _reddit_rss_hits(
+    xml_text: str,
+    subreddit: str,
+    start: datetime,
+    now: datetime,
+    config: HeatConfig,
+) -> list[Hit] | None:
+    """Parse Reddit's Atom feed; return None when the XML cannot be parsed."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return None
+    hits: list[Hit] = []
+    for entry in root.findall("a:entry", ATOM_NS):
+        title = entry.findtext("a:title", default="", namespaces=ATOM_NS) or ""
+        body = entry.findtext("a:content", default="", namespaces=ATOM_NS) or ""
+        published = entry.findtext("a:published", default="", namespaces=ATOM_NS) or entry.findtext(
+            "a:updated", default="", namespaces=ATOM_NS
+        )
+        entry_id = entry.findtext("a:id", default="", namespaces=ATOM_NS) or ""
+        if not published or not entry_id:
+            continue
+        try:
+            seen_at = _parse(published)
+        except ValueError:
+            continue
+        if seen_at < start or seen_at > now:
+            continue
+        post_id = entry_id.rsplit(":", 1)[-1].removeprefix("t3_")
+        for term in config.terms:
+            if not accept_text(title, body, subreddit, term, config):
+                continue
+            hits.append(Hit("reddit", term.id, f"reddit:{post_id}:{term.id}", seen_at))
+    return hits
+
+
 async def fetch_reddit_hits(
     client: httpx.AsyncClient,
     config: HeatConfig,
@@ -354,14 +419,33 @@ async def fetch_reddit_hits(
     start = now - WINDOW
     hits: list[Hit] = []
     headers = {"User-Agent": REDDIT_UA, "Accept": "application/json"}
+    rss_headers = {"User-Agent": REDDIT_UA, "Accept": "application/atom+xml, application/xml"}
     try:
         for subreddit in config.reddit:
-            response = await client.get(
+            response = await _get_retry(
+                client,
                 f"https://www.reddit.com/r/{subreddit}/new.json",
-                params={"limit": 100, "raw_json": 1},
                 headers=headers,
+                params={"limit": 100, "raw_json": 1},
             )
             failed = _status_from_response(response)
+            if failed == "blocked":
+                # Actions IPs are frequently rate-limited on Reddit JSON;
+                # the Atom endpoint is served separately and often survives.
+                rss = await _get_retry(
+                    client,
+                    f"https://www.reddit.com/r/{subreddit}/new/.rss",
+                    headers=rss_headers,
+                    params={"limit": 100},
+                )
+                rss_failed = _status_from_response(rss)
+                if rss_failed:
+                    return "blocked", []
+                parsed = _reddit_rss_hits(rss.text, subreddit, start, now, config)
+                if parsed is None:
+                    return "error", []
+                hits.extend(parsed)
+                continue
             if failed:
                 return failed, []
             children = ((response.json().get("data") or {}).get("children") or [])

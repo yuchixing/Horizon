@@ -1,5 +1,9 @@
 name: Dashboard data
 
+concurrency:
+  group: dashboard-data
+  cancel-in-progress: true
+
 on:
   schedule:
     # UTC minute 5. Hour buckets in the published file use Asia/Shanghai.
@@ -11,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
       - name: Checkout code

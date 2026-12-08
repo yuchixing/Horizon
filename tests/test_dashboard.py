@@ -1,4 +1,7 @@
+import asyncio
 from datetime import datetime, timezone
+
+import httpx
 
 from src.dashboard.model import (
     HeatConfig,
@@ -9,7 +12,7 @@ from src.dashboard.model import (
     empty_state,
     phrase_queries,
 )
-from src.dashboard.collect import build_board, format_stars
+from src.dashboard.collect import build_board, fetch_github_hits, fetch_reddit_hits, format_stars
 
 
 def config() -> HeatConfig:
@@ -132,3 +135,41 @@ def test_format_stars():
     assert format_stars(900) == "900"
     assert format_stars(1500) == "1.5k"
     assert format_stars(12000) == "12k"
+
+
+class _FakeClient:
+    def __init__(self, *responses):
+        self.responses = iter(responses)
+        self.calls = 0
+
+    async def get(self, url, *, headers=None, params=None):
+        self.calls += 1
+        return next(self.responses)
+
+
+def test_github_search_retries_incomplete_results():
+    incomplete = httpx.Response(200, json={"incomplete_results": True, "items": [], "total_count": 0})
+    complete = httpx.Response(200, json={"incomplete_results": False, "items": [], "total_count": 0})
+    now = datetime(2026, 12, 8, 4, 5, tzinfo=timezone.utc)
+    client = _FakeClient(incomplete, complete, complete, complete)
+    status, hits = asyncio.run(fetch_github_hits(client, config(), None, now))
+    assert status == "ok"
+    assert hits == []
+    assert client.calls == 4
+
+
+def test_reddit_falls_back_to_atom_when_json_is_blocked():
+    rss = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>t3_abc123</id>
+    <title>SEO tips</title>
+    <content>search engine optimization guide</content>
+    <published>2026-12-08T03:30:00Z</published>
+  </entry>
+</feed>"""
+    now = datetime(2026, 12, 8, 4, 5, tzinfo=timezone.utc)
+    client = _FakeClient(httpx.Response(403), httpx.Response(200, text=rss))
+    status, hits = asyncio.run(fetch_reddit_hits(client, config(), now))
+    assert status == "ok"
+    assert any(hit.observation_id.startswith("reddit:abc123:") for hit in hits)
