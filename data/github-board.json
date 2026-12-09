@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T01:48:40Z",
+  "updatedAt": "2026-12-09T14:41:33Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "828",
+          "starsLabel": "829",
           "release": "v0.8.1",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.1"
         },
@@ -43,7 +43,7 @@
           "name": "mverab/eGEOagents",
           "href": "https://github.com/mverab/eGEOagents",
           "focus": "GEO agent releases",
-          "starsLabel": "223",
+          "starsLabel": "224",
           "release": "v2.5.1",
           "releaseHref": "https://github.com/mverab/eGEOagents/releases/tag/v2.5.1"
         },
@@ -59,7 +59,7 @@
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "58",
+          "starsLabel": "60",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "618",
+          "starsLabel": "647",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -129,7 +129,7 @@
           "name": "everyinfra/seo-skills",
           "href": "https://github.com/everyinfra/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "1.2k",
+          "starsLabel": "1.3k",
           "release": "v0.48.4",
           "releaseHref": "https://github.com/everyinfra/seo-skills/releases/tag/v0.48.4"
         },
