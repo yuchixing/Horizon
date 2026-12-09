@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T15:24:46Z",
+  "updatedAt": "2026-12-09T01:48:40Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "825",
+          "starsLabel": "828",
           "release": "v0.8.1",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.1"
         },
@@ -19,7 +19,7 @@
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "268",
+          "starsLabel": "270",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
@@ -35,7 +35,7 @@
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "472",
+          "starsLabel": "473",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -44,8 +44,8 @@
           "href": "https://github.com/mverab/eGEOagents",
           "focus": "GEO agent releases",
           "starsLabel": "223",
-          "release": "v2.4.0",
-          "releaseHref": "https://github.com/mverab/eGEOagents/releases/tag/v2.4.0"
+          "release": "v2.5.1",
+          "releaseHref": "https://github.com/mverab/eGEOagents/releases/tag/v2.5.1"
         },
         {
           "name": "Auriti-Labs/geo-optimizer-skill",
@@ -59,7 +59,7 @@
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "59",
+          "starsLabel": "58",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "595",
+          "starsLabel": "618",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -137,7 +137,7 @@
           "name": "Illyism/seo-skills",
           "href": "https://github.com/Illyism/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "2.3k",
+          "starsLabel": "2.4k",
           "release": "v1.5.0",
           "releaseHref": "https://github.com/Illyism/seo-skills/releases/tag/v1.5.0"
         },
