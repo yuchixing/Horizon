@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:41:33Z",
+  "updatedAt": "2026-12-10T05:39:20Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "829",
+          "starsLabel": "834",
           "release": "v0.8.1",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.1"
         },
@@ -19,7 +19,7 @@
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "270",
+          "starsLabel": "272",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "647",
+          "starsLabel": "661",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -146,8 +146,8 @@
           "href": "https://github.com/every-app/open-seo",
           "focus": "Open-source alternative to Semrush and Ahrefs",
           "starsLabel": "30k",
-          "release": "v0.1.34",
-          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.34"
+          "release": "v0.1.35",
+          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.35"
         },
         {
           "name": "AgriciDaniel/claude-seo",
