@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T05:39:20Z",
+  "updatedAt": "2026-12-10T22:27:08Z",
   "live": true,
   "groups": [
     {
@@ -11,9 +11,9 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "834",
-          "release": "v0.8.1",
-          "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.1"
+          "starsLabel": "838",
+          "release": "v0.8.2",
+          "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
         {
           "name": "ansvisor/ansvisor",
@@ -27,9 +27,9 @@
           "name": "Canonry/canonry",
           "href": "https://github.com/Canonry/canonry",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "226",
-          "release": "v7.50.0",
-          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/v7.50.0"
+          "starsLabel": "228",
+          "release": "v7.147.3",
+          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/v7.147.3"
         },
         {
           "name": "limelit-co/open",
@@ -52,14 +52,14 @@
           "href": "https://github.com/Auriti-Labs/geo-optimizer-skill",
           "focus": "GEO optimizer skill",
           "starsLabel": "1.5k",
-          "release": "v4.31.1",
-          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.31.1"
+          "release": "v4.31.2",
+          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.31.2"
         },
         {
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "60",
+          "starsLabel": "62",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -83,7 +83,7 @@
           "name": "yaojingang/GEORank",
           "href": "https://github.com/yaojingang/GEORank",
           "focus": "Open-source GEO ranking platform",
-          "starsLabel": "562",
+          "starsLabel": "563",
           "release": "v1.3.0",
           "releaseHref": "https://github.com/yaojingang/GEORank/releases/tag/v1.3.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "661",
+          "starsLabel": "682",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -161,7 +161,7 @@
           "name": "CorgiCorner/bisibility",
           "href": "https://github.com/CorgiCorner/bisibility",
           "focus": "Self-hosted rank, keyword, and backlink tracking",
-          "starsLabel": "604",
+          "starsLabel": "603",
           "release": "v0.51.0",
           "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.51.0"
         }
