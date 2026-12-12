@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T11:59:28Z",
+  "updatedAt": "2026-12-12T05:46:19Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "842",
+          "starsLabel": "851",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -19,7 +19,7 @@
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "273",
+          "starsLabel": "274",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
@@ -27,9 +27,9 @@
           "name": "Canonry/canonry",
           "href": "https://github.com/Canonry/canonry",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "228",
-          "release": "v7.147.3",
-          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/v7.147.3"
+          "starsLabel": "229",
+          "release": "wp-traffic-logger-v1.2.0",
+          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/wp-traffic-logger-v1.2.0"
         },
         {
           "name": "limelit-co/open",
@@ -52,14 +52,14 @@
           "href": "https://github.com/Auriti-Labs/geo-optimizer-skill",
           "focus": "GEO optimizer skill",
           "starsLabel": "1.5k",
-          "release": "v4.31.2",
-          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.31.2"
+          "release": "v4.32.0",
+          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.32.0"
         },
         {
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "62",
+          "starsLabel": "64",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -67,7 +67,7 @@
           "name": "literallydotdev/aeo",
           "href": "https://github.com/literallydotdev/aeo",
           "focus": "AEO tool releases",
-          "starsLabel": "23",
+          "starsLabel": "24",
           "release": "v0.4.11",
           "releaseHref": "https://github.com/literallydotdev/aeo/releases/tag/v0.4.11"
         },
@@ -83,7 +83,7 @@
           "name": "yaojingang/GEORank",
           "href": "https://github.com/yaojingang/GEORank",
           "focus": "Open-source GEO ranking platform",
-          "starsLabel": "565",
+          "starsLabel": "563",
           "release": "v1.3.0",
           "releaseHref": "https://github.com/yaojingang/GEORank/releases/tag/v1.3.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "689",
+          "starsLabel": "697",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -129,7 +129,7 @@
           "name": "everyinfra/seo-skills",
           "href": "https://github.com/everyinfra/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "1.3k",
+          "starsLabel": "1.4k",
           "release": "v0.48.4",
           "releaseHref": "https://github.com/everyinfra/seo-skills/releases/tag/v0.48.4"
         },
@@ -153,7 +153,7 @@
           "name": "AgriciDaniel/claude-seo",
           "href": "https://github.com/AgriciDaniel/claude-seo",
           "focus": "Agent skill for technical SEO, schema, and audits",
-          "starsLabel": "35k",
+          "starsLabel": "36k",
           "release": "v2.7.1",
           "releaseHref": "https://github.com/AgriciDaniel/claude-seo/releases/tag/v2.7.1"
         },
@@ -161,7 +161,7 @@
           "name": "CorgiCorner/bisibility",
           "href": "https://github.com/CorgiCorner/bisibility",
           "focus": "Self-hosted rank, keyword, and backlink tracking",
-          "starsLabel": "603",
+          "starsLabel": "605",
           "release": "v0.52.0",
           "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.52.0"
         }
