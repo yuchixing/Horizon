@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:46:44Z",
+  "updatedAt": "2026-12-14T17:14:14Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "869",
+          "starsLabel": "874",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -19,7 +19,7 @@
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "275",
+          "starsLabel": "276",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
@@ -35,7 +35,7 @@
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "447",
+          "starsLabel": "448",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -59,7 +59,7 @@
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "65",
+          "starsLabel": "66",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "745",
+          "starsLabel": "769",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -122,24 +122,24 @@
           "href": "https://github.com/Yoast/wordpress-seo",
           "focus": "Yoast SEO for WordPress",
           "starsLabel": "2k",
-          "release": "29.0",
-          "releaseHref": "https://github.com/Yoast/wordpress-seo/releases/tag/29.0"
+          "release": "29.1",
+          "releaseHref": "https://github.com/Yoast/wordpress-seo/releases/tag/29.1"
         },
         {
           "name": "everyinfra/seo-skills",
           "href": "https://github.com/everyinfra/seo-skills",
           "focus": "Agent skills for SEO work",
           "starsLabel": "1.5k",
-          "release": "v0.48.4",
-          "releaseHref": "https://github.com/everyinfra/seo-skills/releases/tag/v0.48.4"
+          "release": "v0.48.5",
+          "releaseHref": "https://github.com/everyinfra/seo-skills/releases/tag/v0.48.5"
         },
         {
           "name": "Illyism/seo-skills",
           "href": "https://github.com/Illyism/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "2.5k",
-          "release": "v1.5.0",
-          "releaseHref": "https://github.com/Illyism/seo-skills/releases/tag/v1.5.0"
+          "starsLabel": "2.6k",
+          "release": "v1.5.2",
+          "releaseHref": "https://github.com/Illyism/seo-skills/releases/tag/v1.5.2"
         },
         {
           "name": "every-app/open-seo",
