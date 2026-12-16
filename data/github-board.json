@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T06:56:57Z",
+  "updatedAt": "2026-12-16T17:53:47Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "893",
+          "starsLabel": "897",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -35,7 +35,7 @@
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "429",
+          "starsLabel": "430",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -52,8 +52,8 @@
           "href": "https://github.com/Auriti-Labs/geo-optimizer-skill",
           "focus": "GEO optimizer skill",
           "starsLabel": "1.5k",
-          "release": "v4.32.1",
-          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.32.1"
+          "release": "v4.33.0",
+          "releaseHref": "https://github.com/Auriti-Labs/geo-optimizer-skill/releases/tag/v4.33.0"
         },
         {
           "name": "AKzar1el/mcp-geo",
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "815",
+          "starsLabel": "826",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
