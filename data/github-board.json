@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T13:51:32Z",
+  "updatedAt": "2026-12-16T06:56:57Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "884",
+          "starsLabel": "893",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -27,7 +27,7 @@
           "name": "Canonry/canonry",
           "href": "https://github.com/Canonry/canonry",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "231",
+          "starsLabel": "230",
           "release": "wp-traffic-logger-v1.2.0",
           "releaseHref": "https://github.com/Canonry/canonry/releases/tag/wp-traffic-logger-v1.2.0"
         },
@@ -35,7 +35,7 @@
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "428",
+          "starsLabel": "429",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -59,7 +59,7 @@
           "name": "AKzar1el/mcp-geo",
           "href": "https://github.com/AKzar1el/mcp-geo",
           "focus": "GEO MCP server",
-          "starsLabel": "66",
+          "starsLabel": "67",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/AKzar1el/mcp-geo/releases/tag/v0.4.0"
         },
@@ -68,8 +68,8 @@
           "href": "https://github.com/literallydotdev/aeo",
           "focus": "AEO tool releases",
           "starsLabel": "25",
-          "release": "v0.4.11",
-          "releaseHref": "https://github.com/literallydotdev/aeo/releases/tag/v0.4.11"
+          "release": "v0.4.12",
+          "releaseHref": "https://github.com/literallydotdev/aeo/releases/tag/v0.4.12"
         },
         {
           "name": "zubair-trabzada/geo-seo-claude",
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "794",
+          "starsLabel": "815",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
@@ -146,8 +146,8 @@
           "href": "https://github.com/every-app/open-seo",
           "focus": "Open-source alternative to Semrush and Ahrefs",
           "starsLabel": "31k",
-          "release": "v0.1.35",
-          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.35"
+          "release": "v0.1.36",
+          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.36"
         },
         {
           "name": "AgriciDaniel/claude-seo",
@@ -162,8 +162,8 @@
           "href": "https://github.com/CorgiCorner/bisibility",
           "focus": "Self-hosted rank, keyword, and backlink tracking",
           "starsLabel": "604",
-          "release": "v0.53.2",
-          "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.53.2"
+          "release": "v0.54.0",
+          "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.54.0"
         }
       ]
     }
