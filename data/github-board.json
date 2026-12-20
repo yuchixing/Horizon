@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T16:03:41Z",
+  "updatedAt": "2026-12-20T19:58:37Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "926",
+          "starsLabel": "929",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
