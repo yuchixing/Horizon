@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T19:58:37Z",
+  "updatedAt": "2026-12-20T23:23:20Z",
   "live": true,
   "groups": [
     {
@@ -129,7 +129,7 @@
           "name": "everyinfra/seo-skills",
           "href": "https://github.com/everyinfra/seo-skills",
           "focus": "Agent skills for SEO work",
-          "starsLabel": "1.8k",
+          "starsLabel": "1.9k",
           "release": "v0.48.5",
           "releaseHref": "https://github.com/everyinfra/seo-skills/releases/tag/v0.48.5"
         },
