@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T14:55:41Z",
+  "updatedAt": "2026-12-21T22:30:48Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "933",
+          "starsLabel": "935",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -19,7 +19,7 @@
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "279",
+          "starsLabel": "280",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
@@ -28,14 +28,14 @@
           "href": "https://github.com/Canonry/canonry",
           "focus": "AEO/GEO product releases",
           "starsLabel": "235",
-          "release": "v7.200.0",
-          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/v7.200.0"
+          "release": "wp-traffic-logger-v1.2.1",
+          "releaseHref": "https://github.com/Canonry/canonry/releases/tag/wp-traffic-logger-v1.2.1"
         },
         {
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "424",
+          "starsLabel": "425",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -44,8 +44,8 @@
           "href": "https://github.com/mverab/eGEOagents",
           "focus": "GEO agent releases",
           "starsLabel": "224",
-          "release": "v2.5.2",
-          "releaseHref": "https://github.com/mverab/eGEOagents/releases/tag/v2.5.2"
+          "release": "v2.5.4",
+          "releaseHref": "https://github.com/mverab/eGEOagents/releases/tag/v2.5.4"
         },
         {
           "name": "Auriti-Labs/geo-optimizer-skill",
@@ -146,8 +146,8 @@
           "href": "https://github.com/every-app/open-seo",
           "focus": "Open-source alternative to Semrush and Ahrefs",
           "starsLabel": "31k",
-          "release": "v0.1.36",
-          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.36"
+          "release": "v0.1.37",
+          "releaseHref": "https://github.com/every-app/open-seo/releases/tag/v0.1.37"
         },
         {
           "name": "AgriciDaniel/claude-seo",
@@ -161,9 +161,9 @@
           "name": "CorgiCorner/bisibility",
           "href": "https://github.com/CorgiCorner/bisibility",
           "focus": "Self-hosted rank, keyword, and backlink tracking",
-          "starsLabel": "607",
-          "release": "v0.56.2",
-          "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.56.2"
+          "starsLabel": "608",
+          "release": "v0.56.3",
+          "releaseHref": "https://github.com/CorgiCorner/bisibility/releases/tag/v0.56.3"
         }
       ]
     }
