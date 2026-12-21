@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T23:23:20Z",
+  "updatedAt": "2026-12-21T05:18:43Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "929",
+          "starsLabel": "932",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -19,7 +19,7 @@
           "name": "ansvisor/ansvisor",
           "href": "https://github.com/ansvisor/ansvisor",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "278",
+          "starsLabel": "279",
           "release": "v0.4.0",
           "releaseHref": "https://github.com/ansvisor/ansvisor/releases/tag/v0.4.0"
         },
@@ -91,7 +91,7 @@
           "name": "ankurmans/caldrin-search-oss",
           "href": "https://github.com/ankurmans/caldrin-search-oss",
           "focus": "Self-hosted SEO and AI-visibility platform",
-          "starsLabel": "940",
+          "starsLabel": "942",
           "release": "v0.1.27",
           "releaseHref": "https://github.com/ankurmans/caldrin-search-oss/releases/tag/v0.1.27"
         },
