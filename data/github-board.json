@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T22:30:48Z",
+  "updatedAt": "2026-12-22T03:50:07Z",
   "live": true,
   "groups": [
     {
@@ -11,7 +11,7 @@
           "name": "elmohq/elmo",
           "href": "https://github.com/elmohq/elmo",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "935",
+          "starsLabel": "937",
           "release": "v0.8.2",
           "releaseHref": "https://github.com/elmohq/elmo/releases/tag/v0.8.2"
         },
@@ -35,7 +35,7 @@
           "name": "limelit-co/open",
           "href": "https://github.com/limelit-co/open",
           "focus": "AEO/GEO product releases",
-          "starsLabel": "425",
+          "starsLabel": "426",
           "release": "v0.1.0-rc.15",
           "releaseHref": "https://github.com/limelit-co/open/releases/tag/v0.1.0-rc.15"
         },
@@ -153,7 +153,7 @@
           "name": "AgriciDaniel/claude-seo",
           "href": "https://github.com/AgriciDaniel/claude-seo",
           "focus": "Agent skill for technical SEO, schema, and audits",
-          "starsLabel": "36k",
+          "starsLabel": "37k",
           "release": "v3.0.0",
           "releaseHref": "https://github.com/AgriciDaniel/claude-seo/releases/tag/v3.0.0"
         },
