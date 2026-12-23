@@ -650,11 +650,13 @@ class ProcessingConfig(BaseModel):
 
 
 class DisplayConfig(BaseModel):
-    """Controls terminal output presentation."""
+    """Controls terminal output and digest presentation."""
 
     model_config = ConfigDict(extra="forbid")
 
     icon_style: Literal["emoji", "nerd", "ascii"] = "emoji"
+    # Optional prefix for digest titles and notification subjects (e.g. "[国外]").
+    label: str = ""
 
 
 class CollectionConfig(BaseModel):

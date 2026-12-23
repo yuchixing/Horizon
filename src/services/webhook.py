@@ -15,7 +15,7 @@ import httpx
 from ..ai.markdown_utils import clean_app_summary_markdown
 from ..console_icons import get_icons
 from ..models import ContentItem, WebhookConfig
-from ..ai.localization import get_labels
+from ..ai.localization import apply_label, get_labels
 from ..ai.summarizer import DailySummarizer
 from ..url_security import UnsafeURLError, safe_request, validate_http_url
 
@@ -267,10 +267,11 @@ def redact_headers(headers: dict[str, str]) -> dict[str, str]:
 class WebhookNotifier:
     """Sends webhook notifications after pipeline completion or failure."""
 
-    def __init__(self, config: WebhookConfig, console=None, icons=None):
+    def __init__(self, config: WebhookConfig, console=None, icons=None, label: str = ""):
         self.config = config
         self.console = console if console is not None else Console(stderr=True)
         self.icons = icons if icons is not None else get_icons()
+        self.label = label.strip()
         self.url = None
         self._validate_config()  # sets self.url or raises ValueError
 
@@ -373,7 +374,7 @@ class WebhookNotifier:
     ) -> str:
         """Build a non-redundant overview for a card that already lists item panels."""
         labels = get_labels(lang)
-        header = f"# {labels['header']} - {date}\n\n"
+        header = f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
         if item_count == 0:
             return header + f"> {labels['collapsible_empty'].format(total=all_items_count)}"
         return (
@@ -481,7 +482,9 @@ class WebhookNotifier:
             return [
                 {
                     **base_vars,
-                    "message_title": get_labels(lang)["title_collapsible"].format(date=date),
+                    "message_title": apply_label(
+                        get_labels(lang)["title_collapsible"].format(date=date), self.label
+                    ),
                     "message_kind": "collapsible",
                     "summary": self._build_feishu_collapsible_overview(
                         item_count=len(important_items),
@@ -510,7 +513,9 @@ class WebhookNotifier:
             )
             overview_message = {
                 **base_vars,
-                "message_title": get_labels(lang)["title_overview"].format(date=date),
+                "message_title": apply_label(
+                    get_labels(lang)["title_overview"].format(date=date), self.label
+                ),
                 "message_kind": "overview",
                 "summary": overview,
             }
@@ -528,9 +533,10 @@ class WebhookNotifier:
                     item_messages.append(
                         {
                             **base_vars,
-                            "message_title": (
+                            "message_title": apply_label(
                                 f"{group.name} {view_item.index}/"
-                                f"{view_item.group_count} {view_item.title}"
+                                f"{view_item.group_count} {view_item.title}",
+                                self.label,
                             ),
                             "message_kind": "item",
                             "item_index": view_item.global_index,
@@ -556,7 +562,9 @@ class WebhookNotifier:
         return [
             {
                 **base_vars,
-                "message_title": get_labels(lang)["title_daily"].format(date=date),
+                "message_title": apply_label(
+                    get_labels(lang)["title_daily"].format(date=date), self.label
+                ),
                 "message_kind": "summary",
                 "summary": summary,
             }
@@ -834,7 +842,7 @@ class WebhookNotifier:
                 "all_items": 0,
                 "result": "failed",
                 "timestamp": str(int(datetime.now(timezone.utc).timestamp())),
-                "message_title": "Horizon generation failed",
+                "message_title": apply_label("Horizon generation failed", self.label),
                 "message_kind": "failure",
                 "summary": f"generation failed: {error_message}",
             }

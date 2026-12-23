@@ -4,6 +4,7 @@ import asyncio
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+import json
 from functools import cached_property
 from pathlib import Path
 import re
@@ -29,6 +30,7 @@ from .scrapers.twitter_playwright import TwitterPlaywrightScraper
 from .scrapers.openbb import OpenBBScraper
 from .scrapers.gdelt import GDELTScraper
 from .scrapers.google_news import GoogleNewsScraper
+from .ai.localization import apply_label
 from .ai.client import AIClient, create_ai_client
 from .ai.errors import AIProviderUnavailableError
 from .ai.analyzer import ContentAnalyzer
@@ -241,7 +243,12 @@ class HorizonOrchestrator:
         self.profiles.validate_digest_references(config.digest)
         self.email_manager = EmailManager(config.email, console=self.console) if config.email else None
         self.webhook_notifier = (
-            WebhookNotifier(config.webhook, console=self.console, icons=self.icons)
+            WebhookNotifier(
+                config.webhook,
+                console=self.console,
+                icons=self.icons,
+                label=config.display.label,
+            )
             if config.webhook and config.webhook.enabled
             else None
         )
@@ -347,6 +354,7 @@ class HorizonOrchestrator:
                 summarizer = DailySummarizer(
                     profile_names=self.profiles.names,
                     profile_order=self.config.digest.profile_order,
+                    label=self.config.display.label,
                 )
                 summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
 
@@ -360,17 +368,21 @@ class HorizonOrchestrator:
                 try:
                     from pathlib import Path
 
-                    post_filename = f"{today}-summary-{lang}.md"
+                    post_filename = self._docs_post_filename(today, lang)
                     posts_dir = Path("docs/_posts")
                     posts_dir.mkdir(parents=True, exist_ok=True)
 
                     dest_path = safe_output_path(posts_dir, post_filename)
 
                     # Add Jekyll front matter
+                    post_title = apply_label(
+                        f"Horizon Summary: {today} ({lang.upper()})",
+                        self.config.display.label,
+                    )
                     front_matter = (
                         "---\n"
                         "layout: default\n"
-                        f"title: \"Horizon Summary: {today} ({lang.upper()})\"\n"
+                        f"title: {json.dumps(post_title, ensure_ascii=False)}\n"
                         f"date: {today}\n"
                         f"lang: {lang}\n"
                         "---\n\n"
@@ -403,7 +415,10 @@ class HorizonOrchestrator:
                         f"{self.icons['email']} Sending {lang.upper()} email summary..."
                     )
                     subscribers = self.storage.load_subscribers()
-                    subject = f"Horizon Summary ({lang.upper()}) - {today}"
+                    subject = apply_label(
+                        f"Horizon Summary ({lang.upper()}) - {today}",
+                        self.config.display.label,
+                    )
                     self.email_manager.send_daily_summary(summary, subject, subscribers)
 
                 # Send webhook notification if configured
@@ -456,6 +471,17 @@ class HorizonOrchestrator:
                 )
 
             raise
+
+    def _docs_post_filename(self, date: str, lang: str) -> str:
+        """Return the Jekyll post filename for this deployment.
+
+        When a display label is configured, include a slug from the data
+        directory name so separate themed deployments publishing to the same
+        gh-pages branch do not overwrite each other's daily posts.
+        """
+        slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", self.storage.data_dir.name).strip("-")
+        suffix = f"-{slug}" if self.config.display.label.strip() and slug else ""
+        return f"{date}{suffix}-summary-{lang}.md"
 
     def _determine_time_window(self, force_hours: Optional[int] = None) -> datetime:
         hours = force_hours if force_hours is not None else self.config.collection.time_window_hours

@@ -1,0 +1,398 @@
+{
+  "ai": {
+    "provider": "minimax",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "base_url": "https://api.cloudflare.com/client/v4/accounts/03a181d8ad1214aa251055d6fea79fe6/ai/v1",
+    "api_key_env": "CLOUDFLARE_API_TOKEN",
+    "temperature": 0.3,
+    "max_tokens": 8192,
+    "throttle_sec": 1,
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "analysis_concurrency": 5,
+    "enrichment_concurrency": 5
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "aeo-geo",
+    "profile_settings": {
+      "aeo-geo": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "seo": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "tech-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 4.0,
+        "topic_dedup": false
+      },
+      "finance-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "sources": {
+    "github": [
+      {
+        "type": "repo_releases",
+        "owner": "elmohq",
+        "repo": "elmo",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ansvisor",
+        "repo": "ansvisor",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "Canonry",
+        "repo": "canonry",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "limelit-co",
+        "repo": "open",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "mverab",
+        "repo": "eGEOagents",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "Auriti-Labs",
+        "repo": "geo-optimizer-skill",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "AKzar1el",
+        "repo": "mcp-geo",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "literallydotdev",
+        "repo": "aeo",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "zubair-trabzada",
+        "repo": "geo-seo-claude",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "yaojingang",
+        "repo": "GEORank",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ankurmans",
+        "repo": "caldrin-search-oss",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "firecrawl",
+        "repo": "llmstxt-generator",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "PhialsBasement",
+        "repo": "LibreCrawl",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "Yoast",
+        "repo": "wordpress-seo",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "everyinfra",
+        "repo": "seo-skills",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "Illyism",
+        "repo": "seo-skills",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "every-app",
+        "repo": "open-seo",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "AgriciDaniel",
+        "repo": "claude-seo",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "CorgiCorner",
+        "repo": "bisibility",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo"
+      }
+    ],
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 8,
+      "min_score": 1,
+      "queries": ["SEO", "AEO", "GEO", "AI search", "Google Search", "llms.txt"],
+      "category": "seo",
+      "profile": ["seo", "aeo-geo"]
+    },
+    "rss": [
+      {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/feed/",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Semrush Blog",
+        "url": "https://www.semrush.com/blog/feed/",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Peec AI Blog",
+        "url": "https://www.peec.ai/blog/rss.xml",
+        "enabled": true,
+        "category": "aeo-geo",
+        "profile": "aeo-geo",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Ahrefs Blog",
+        "url": "https://ahrefs.com/blog/feed/",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Bing Webmaster Blog",
+        "url": "https://blogs.bing.com/webmaster/feed/",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Search Engine Roundtable",
+        "url": "https://www.seroundtable.com/rss.xml",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Backlinko",
+        "url": "https://backlinko.com/feed",
+        "enabled": true,
+        "category": "seo",
+        "profile": "seo",
+        "content_extractor": "trafilatura"
+      }
+    ],
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        {
+          "subreddit": "SEO",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 5,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
+        },
+        {
+          "subreddit": "bigseo",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 3,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
+        },
+        {
+          "subreddit": "TechSEO",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 2,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
+        },
+        {
+          "subreddit": "localseo",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 2,
+          "category": "seo",
+          "profile": ["seo", "aeo-geo"]
+        }
+      ],
+      "users": [],
+      "fetch_comments": 5
+    },
+    "telegram": {
+      "enabled": false,
+      "channels": [
+        {
+          "channel": "zaihuapd",
+          "enabled": true,
+          "fetch_limit": 20,
+          "profile": [
+            "tech-news",
+            "finance-news"
+          ]
+        }
+      ]
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "display": {
+    "label": "[国外]",
+    "icon_style": "emoji"
+  },
+  "digest": {
+    "max_items": null,
+    "profile_order": [
+      "aeo-geo",
+      "seo",
+      "tech-news",
+      "tech-blog",
+      "finance-news"
+    ],
+    "category_groups": {
+      "aeo-geo": {
+        "name": "AEO / GEO",
+        "limit": 6,
+        "categories": [
+          "aeo-geo"
+        ]
+      },
+      "seo": {
+        "name": "SEO",
+        "limit": 6,
+        "categories": [
+          "seo"
+        ]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 4
+  },
+  "webhook": {
+    "enabled": false,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "delivery": "summary_and_items",
+    "overview_position": "last",
+    "platform": "feishu",
+    "layout": "collapsible",
+    "fallback_layout": "markdown",
+    "languages": [
+      "zh"
+    ],
+    "request_body": {
+      "msg_type": "interactive",
+      "card": {
+        "schema": "2.0",
+        "config": {
+          "wide_screen_mode": true
+        },
+        "header": {
+          "title": {
+            "tag": "plain_text",
+            "content": "#{message_title}"
+          },
+          "template": "blue"
+        },
+        "body": {
+          "elements": [
+            {
+              "tag": "markdown",
+              "content": "#{summary}"
+            }
+          ]
+        }
+      }
+    },
+    "headers": ""
+  }
+}

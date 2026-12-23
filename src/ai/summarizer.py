@@ -6,7 +6,12 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional
 from urllib.parse import quote, urlsplit
 
-from .localization import LABELS, get_labels, normalize_language  # noqa: F401  (LABELS re-exported)
+from .localization import (  # noqa: F401  (LABELS re-exported)
+    LABELS,
+    apply_label,
+    get_labels,
+    normalize_language,
+)
 from ..models import ContentItem
 
 
@@ -78,9 +83,11 @@ class DailySummarizer:
         self,
         profile_names: Optional[Dict[str, Dict[str, str]]] = None,
         profile_order: Optional[List[str]] = None,
+        label: str = "",
     ):
         self.profile_names = profile_names or {}
         self.profile_order = profile_order or []
+        self.label = label.strip()
 
     @staticmethod
     def _profile_id(item: ContentItem) -> str:
@@ -189,7 +196,7 @@ class DailySummarizer:
             return self._generate_empty_summary(date, total_fetched, labels)
 
         header = (
-            f"# {labels['header']} - {date}\n\n"
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
             f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
             "---\n\n"
         )
@@ -242,7 +249,7 @@ class DailySummarizer:
             return self._generate_empty_summary(date, total_fetched, labels)
 
         header = (
-            f"# {labels['header']} - {date}\n\n"
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
             f"> {labels['overview_selected'].format(selected=len(items), total=total_fetched)}\n\n"
             f"{labels['overview_details']}\n\n"
         )
@@ -411,7 +418,7 @@ class DailySummarizer:
     def _generate_empty_summary(self, date: str, total_fetched: int, labels: dict) -> str:
         """Generate summary when no high-scoring items were found."""
         return (
-            f"# {labels['header']} - {date}\n\n"
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
             f"> {labels['empty_analyzed'].format(total=total_fetched)}\n\n"
             + labels["empty_body"]
         )

@@ -40,7 +40,10 @@ ENV/
 data/config.json
 data/seen.json
 data/summaries/*.md
+data/*/summaries/*.md
+data/*/seen.json
 data/subscribers.json
+data/*/subscribers.json
 data/mcp.secrets.json
 data/mcp-secrets.json
 data/mcp-runs/
