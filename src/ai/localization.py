@@ -112,3 +112,9 @@ LABELS = {
 def get_labels(language: str) -> dict[str, str]:
     """Return UI labels for a language tag, falling back to English."""
     return LABELS.get(language.lower(), LABELS["en"])
+
+
+def apply_label(title: str, label: str) -> str:
+    """Prefix a title with the configured display label, if any."""
+    cleaned = label.strip()
+    return f"{cleaned} {title}" if cleaned else title

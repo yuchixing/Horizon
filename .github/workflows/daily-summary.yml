@@ -10,6 +10,7 @@ jobs:
       contents: write  # Needed to commit changes
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      DATA_DIR: ${{ vars.HORIZON_DATA_DIR || 'data/overseas' }}
 
     steps:
       - name: Checkout code
@@ -28,20 +29,16 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
-      - name: Prepare GitHub Actions config
-        run: cp data/config.github.json data/config.json
-
       - name: Run Horizon
         env:
-          # Map secrets to environment variables expected by config.json
-          # Modify these based on your data/config.github.json provider settings
+          # Map secrets to environment variables expected by the selected data-dir config
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           LWN_KEY: ${{ secrets.LWN_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: uv run horizon --hours 24
+        run: uv run horizon -d "$DATA_DIR" --hours 24
 
       - name: Set current date as environment variable
         run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV

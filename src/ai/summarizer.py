@@ -6,7 +6,12 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional
 from urllib.parse import quote, urlsplit
 
-from .localization import LABELS, get_labels, normalize_language  # noqa: F401  (LABELS re-exported)
+from .localization import (  # noqa: F401  (LABELS re-exported)
+    LABELS,
+    apply_label,
+    get_labels,
+    normalize_language,
+)
 from ..models import ContentItem
 
 
@@ -78,9 +83,11 @@ class DailySummarizer:
         self,
         profile_names: Optional[Dict[str, Dict[str, str]]] = None,
         profile_order: Optional[List[str]] = None,
+        label: str = "",
     ):
         self.profile_names = profile_names or {}
         self.profile_order = profile_order or []
+        self.label = label.strip()
 
     @staticmethod
     def _profile_id(item: ContentItem) -> str:
@@ -189,7 +196,7 @@ class DailySummarizer:
             return self._generate_empty_summary(date, total_fetched, labels)
 
         header = (
-            f"# {labels['header']} - {date}\n\n"
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
             f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
             "---\n\n"
         )
@@ -229,6 +236,65 @@ class DailySummarizer:
         toc = "\n\n".join(toc_sections) + "\n\n---\n\n"
         return normalize_language(header + toc + "".join(body_sections), language)
 
+    def generate_collection_summary(
+        self,
+        items: List[ContentItem],
+        date: str,
+        total_fetched: int,
+        language: str = "en",
+    ) -> str:
+        """Generate a deterministic Markdown digest without AI enrichment/scores."""
+        labels = get_labels(language)
+        header = (
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
+            f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
+            "---\n\n"
+        )
+        if not items:
+            empty_notice = (
+                "No new items were selected."
+                if language.lower() == "en"
+                else "本次未筛选出新的资讯。"
+            )
+            return normalize_language(header + empty_notice, language)
+
+        view = self.build_view(items, language)
+        toc_sections = []
+        body_sections = []
+        for group in view.groups:
+            profile_name = _escape_markdown(group.name)
+            if language == "zh":
+                profile_name = _pangu(profile_name)
+            toc_entries = [f"**{profile_name}**"]
+            parts = [f"## {profile_name}\n\n"]
+            for view_item in group.items:
+                title = _escape_markdown(view_item.title)
+                if language == "zh":
+                    title = _pangu(title)
+                toc_entries.append(f"{view_item.index}. [{title}](#{view_item.anchor_id})")
+
+                item = view_item.item
+                url = _safe_url(item.url)
+                title_link = f"[{title}]({url})" if url else title
+                source_parts = [
+                    item.source_type.value,
+                    item.metadata.get("feed_name") or item.author or "unknown",
+                ]
+                if item.published_at:
+                    source_parts.append(labels["published_at"].format(dt=item.published_at))
+                source_line = " · ".join(_escape_markdown(str(part)) for part in source_parts)
+                parts.append(
+                    f'<a id="{view_item.anchor_id}"></a>\n'
+                    f"### {title_link}\n\n{source_line}\n\n---\n\n"
+                )
+            toc_sections.append("\n".join(toc_entries))
+            body_sections.append("".join(parts))
+
+        return normalize_language(
+            header + "\n\n".join(toc_sections) + "\n\n---\n\n" + "".join(body_sections),
+            language,
+        )
+
     def generate_webhook_overview(
         self,
         items: List[ContentItem],
@@ -242,7 +308,7 @@ class DailySummarizer:
             return self._generate_empty_summary(date, total_fetched, labels)
 
         header = (
-            f"# {labels['header']} - {date}\n\n"
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
             f"> {labels['overview_selected'].format(selected=len(items), total=total_fetched)}\n\n"
             f"{labels['overview_details']}\n\n"
         )
@@ -411,7 +477,7 @@ class DailySummarizer:
     def _generate_empty_summary(self, date: str, total_fetched: int, labels: dict) -> str:
         """Generate summary when no high-scoring items were found."""
         return (
-            f"# {labels['header']} - {date}\n\n"
+            f"# {apply_label(labels['header'], self.label)} - {date}\n\n"
             f"> {labels['empty_analyzed'].format(total=total_fetched)}\n\n"
             + labels["empty_body"]
         )

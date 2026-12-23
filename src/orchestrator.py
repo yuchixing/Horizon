@@ -4,6 +4,7 @@ import asyncio
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+import json
 from functools import cached_property
 from pathlib import Path
 import re
@@ -29,6 +30,7 @@ from .scrapers.twitter_playwright import TwitterPlaywrightScraper
 from .scrapers.openbb import OpenBBScraper
 from .scrapers.gdelt import GDELTScraper
 from .scrapers.google_news import GoogleNewsScraper
+from .ai.localization import apply_label
 from .ai.client import AIClient, create_ai_client
 from .ai.errors import AIProviderUnavailableError
 from .ai.analyzer import ContentAnalyzer
@@ -241,7 +243,12 @@ class HorizonOrchestrator:
         self.profiles.validate_digest_references(config.digest)
         self.email_manager = EmailManager(config.email, console=self.console) if config.email else None
         self.webhook_notifier = (
-            WebhookNotifier(config.webhook, console=self.console, icons=self.icons)
+            WebhookNotifier(
+                config.webhook,
+                console=self.console,
+                icons=self.icons,
+                label=config.display.label,
+            )
             if config.webhook and config.webhook.enabled
             else None
         )
@@ -252,9 +259,16 @@ class HorizonOrchestrator:
         )
         self.last_fetch_report: Optional[FetchReport] = None
 
+    @property
+    def ai_enabled(self) -> bool:
+        """Whether AI stages are enabled (defaults to True for stage-only stubs)."""
+        return bool(getattr(getattr(self.config, "ai", None), "enabled", True))
+
     @cached_property
     def ai_client(self) -> AIClient:
         """Share one client and account selection across the run's AI stages."""
+        if not self.ai_enabled:
+            raise RuntimeError("AI is disabled; ai_client is unavailable in pure-collection mode")
         return create_ai_client(self.config.ai)
 
     async def run(self, force_hours: Optional[int] = None) -> None:
@@ -308,15 +322,23 @@ class HorizonOrchestrator:
                     f"→ {len(merged_items)} unique items\n"
                 )
 
-            # 4. Analyze with AI
-            analyzed_items = await self.analyze_items(merged_items)
-            self.console.print(
-                f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
-            )
+            # 4. Analyze with AI (skipped in pure-collection mode)
+            ai_enabled = self.ai_enabled
+            if ai_enabled:
+                analyzed_items = await self.analyze_items(merged_items)
+                self.console.print(
+                    f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
+                )
+            else:
+                self.console.print(
+                    "Pure-collection mode (AI disabled): skipping AI analysis\n"
+                )
+                analyzed_items = merged_items
 
             # 5. Filter, deduplicate, and balance the digest
             filtering_result = await self.select_digest_items(
                 analyzed_items,
+                topic_dedup=ai_enabled,
             )
             important_items = filtering_result.items
 
@@ -330,25 +352,39 @@ class HorizonOrchestrator:
             self.console.print("")
 
             # 6. Search related stories + enrich with background knowledge (2nd AI pass)
-            enrichment_result = await self.enrich_items(important_items)
-            if enrichment_result.status == "failure":
-                raise RuntimeError(
-                    f"Enrichment failed for all {len(important_items)} selected items: "
-                    + ", ".join(enrichment_result.failed_ids)
-                )
+            if ai_enabled:
+                enrichment_result = await self.enrich_items(important_items)
+                if enrichment_result.status == "failure":
+                    raise RuntimeError(
+                        f"Enrichment failed for all {len(important_items)} selected items: "
+                        + ", ".join(enrichment_result.failed_ids)
+                    )
 
             # 7. Generate and save daily summaries for each configured language
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             for lang in self.config.ai.languages:
-                language_items = [
-                    item for item in important_items
-                    if item.processing and lang in item.processing.artifacts
-                ]
+                language_items = (
+                    important_items
+                    if not ai_enabled
+                    else [
+                        item for item in important_items
+                        if item.processing and lang in item.processing.artifacts
+                    ]
+                )
                 summarizer = DailySummarizer(
                     profile_names=self.profiles.names,
                     profile_order=self.config.digest.profile_order,
+                    label=self.config.display.label,
                 )
-                summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
+                summary = (
+                    summarizer.generate_collection_summary(
+                        language_items, today, len(all_items), language=lang
+                    )
+                    if not ai_enabled
+                    else await summarizer.generate_summary(
+                        language_items, today, len(all_items), language=lang
+                    )
+                )
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today, summary, language=lang)
@@ -360,17 +396,21 @@ class HorizonOrchestrator:
                 try:
                     from pathlib import Path
 
-                    post_filename = f"{today}-summary-{lang}.md"
+                    post_filename = self._docs_post_filename(today, lang)
                     posts_dir = Path("docs/_posts")
                     posts_dir.mkdir(parents=True, exist_ok=True)
 
                     dest_path = safe_output_path(posts_dir, post_filename)
 
                     # Add Jekyll front matter
+                    post_title = apply_label(
+                        f"Horizon Summary: {today} ({lang.upper()})",
+                        self.config.display.label,
+                    )
                     front_matter = (
                         "---\n"
                         "layout: default\n"
-                        f"title: \"Horizon Summary: {today} ({lang.upper()})\"\n"
+                        f"title: {json.dumps(post_title, ensure_ascii=False)}\n"
                         f"date: {today}\n"
                         f"lang: {lang}\n"
                         "---\n\n"
@@ -403,7 +443,10 @@ class HorizonOrchestrator:
                         f"{self.icons['email']} Sending {lang.upper()} email summary..."
                     )
                     subscribers = self.storage.load_subscribers()
-                    subject = f"Horizon Summary ({lang.upper()}) - {today}"
+                    subject = apply_label(
+                        f"Horizon Summary ({lang.upper()}) - {today}",
+                        self.config.display.label,
+                    )
                     self.email_manager.send_daily_summary(summary, subject, subscribers)
 
                 # Send webhook notification if configured
@@ -456,6 +499,17 @@ class HorizonOrchestrator:
                 )
 
             raise
+
+    def _docs_post_filename(self, date: str, lang: str) -> str:
+        """Return the Jekyll post filename for this deployment.
+
+        When a display label is configured, include a slug from the data
+        directory name so separate themed deployments publishing to the same
+        gh-pages branch do not overwrite each other's daily posts.
+        """
+        slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", self.storage.data_dir.name).strip("-")
+        suffix = f"-{slug}" if self.config.display.label.strip() and slug else ""
+        return f"{date}{suffix}-summary-{lang}.md"
 
     def _determine_time_window(self, force_hours: Optional[int] = None) -> datetime:
         hours = force_hours if force_hours is not None else self.config.collection.time_window_hours
@@ -692,7 +746,7 @@ class HorizonOrchestrator:
 
         Falls back to returning items unchanged if the AI call fails.
         """
-        if len(items) <= 1:
+        if not self.ai_enabled or len(items) <= 1:
             return items
 
         from .ai.prompting.deduplication import TOPIC_DEDUP_SYSTEM, TOPIC_DEDUP_USER
@@ -886,6 +940,8 @@ class HorizonOrchestrator:
         log: bool = True,
     ) -> FilteringPipelineResult:
         """Select final digest items using the same stages for every entry point."""
+        if not self.ai_enabled:
+            return self._select_collection_digest(items, log=log)
         initial = await self.filter_items(
             items,
             threshold=threshold,
@@ -920,6 +976,24 @@ class HorizonOrchestrator:
             topic_dedup_removed=initial.topic_dedup_removed,
             balanced_digest=balanced,
             eligible_count=len(eligible),
+        )
+
+    def _select_collection_digest(
+        self,
+        items: List[ContentItem],
+        *,
+        log: bool = True,
+    ) -> FilteringPipelineResult:
+        """Deterministic selection when AI is disabled: newest first, then quotas."""
+        candidates = sorted(items, key=lambda item: item.published_at, reverse=True)
+        balanced = self.apply_balanced_digest(candidates, log=log)
+        return FilteringPipelineResult(
+            items=balanced.items,
+            threshold_count=len(candidates),
+            topic_dedup_count=len(candidates),
+            topic_dedup_removed=0,
+            balanced_digest=balanced,
+            eligible_count=len(balanced.items),
         )
 
     def passes_profile_filter(
@@ -1067,6 +1141,8 @@ class HorizonOrchestrator:
         Only runs when sources.twitter.fetch_reply_text is True.
         Bounded by max_tweets_to_expand to control cost.
         """
+        if not self.ai_enabled:
+            return
         tw_cfg = self.config.sources.twitter
         if not tw_cfg or not tw_cfg.enabled or not tw_cfg.fetch_reply_text:
             return
@@ -1132,7 +1208,7 @@ class HorizonOrchestrator:
         Args:
             items: Important items to enrich (modified in-place)
         """
-        if not items:
+        if not self.ai_enabled or not items:
             return EnrichmentBatchResult()
 
         self.console.print(
@@ -1168,6 +1244,8 @@ class HorizonOrchestrator:
         Returns:
             List[ContentItem]: Analyzed items
         """
+        if not self.ai_enabled:
+            return items
         self.console.print(f"{self.icons['ai']} Analyzing content with AI...")
 
         ai_client = self.ai_client
