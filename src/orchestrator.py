@@ -259,9 +259,16 @@ class HorizonOrchestrator:
         )
         self.last_fetch_report: Optional[FetchReport] = None
 
+    @property
+    def ai_enabled(self) -> bool:
+        """Whether AI stages are enabled (defaults to True for stage-only stubs)."""
+        return bool(getattr(getattr(self.config, "ai", None), "enabled", True))
+
     @cached_property
     def ai_client(self) -> AIClient:
         """Share one client and account selection across the run's AI stages."""
+        if not self.ai_enabled:
+            raise RuntimeError("AI is disabled; ai_client is unavailable in pure-collection mode")
         return create_ai_client(self.config.ai)
 
     async def run(self, force_hours: Optional[int] = None) -> None:
@@ -315,15 +322,23 @@ class HorizonOrchestrator:
                     f"→ {len(merged_items)} unique items\n"
                 )
 
-            # 4. Analyze with AI
-            analyzed_items = await self.analyze_items(merged_items)
-            self.console.print(
-                f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
-            )
+            # 4. Analyze with AI (skipped in pure-collection mode)
+            ai_enabled = self.ai_enabled
+            if ai_enabled:
+                analyzed_items = await self.analyze_items(merged_items)
+                self.console.print(
+                    f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
+                )
+            else:
+                self.console.print(
+                    "Pure-collection mode (AI disabled): skipping AI analysis\n"
+                )
+                analyzed_items = merged_items
 
             # 5. Filter, deduplicate, and balance the digest
             filtering_result = await self.select_digest_items(
                 analyzed_items,
+                topic_dedup=ai_enabled,
             )
             important_items = filtering_result.items
 
@@ -337,26 +352,39 @@ class HorizonOrchestrator:
             self.console.print("")
 
             # 6. Search related stories + enrich with background knowledge (2nd AI pass)
-            enrichment_result = await self.enrich_items(important_items)
-            if enrichment_result.status == "failure":
-                raise RuntimeError(
-                    f"Enrichment failed for all {len(important_items)} selected items: "
-                    + ", ".join(enrichment_result.failed_ids)
-                )
+            if ai_enabled:
+                enrichment_result = await self.enrich_items(important_items)
+                if enrichment_result.status == "failure":
+                    raise RuntimeError(
+                        f"Enrichment failed for all {len(important_items)} selected items: "
+                        + ", ".join(enrichment_result.failed_ids)
+                    )
 
             # 7. Generate and save daily summaries for each configured language
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             for lang in self.config.ai.languages:
-                language_items = [
-                    item for item in important_items
-                    if item.processing and lang in item.processing.artifacts
-                ]
+                language_items = (
+                    important_items
+                    if not ai_enabled
+                    else [
+                        item for item in important_items
+                        if item.processing and lang in item.processing.artifacts
+                    ]
+                )
                 summarizer = DailySummarizer(
                     profile_names=self.profiles.names,
                     profile_order=self.config.digest.profile_order,
                     label=self.config.display.label,
                 )
-                summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
+                summary = (
+                    summarizer.generate_collection_summary(
+                        language_items, today, len(all_items), language=lang
+                    )
+                    if not ai_enabled
+                    else await summarizer.generate_summary(
+                        language_items, today, len(all_items), language=lang
+                    )
+                )
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today, summary, language=lang)
@@ -718,7 +746,7 @@ class HorizonOrchestrator:
 
         Falls back to returning items unchanged if the AI call fails.
         """
-        if len(items) <= 1:
+        if not self.ai_enabled or len(items) <= 1:
             return items
 
         from .ai.prompting.deduplication import TOPIC_DEDUP_SYSTEM, TOPIC_DEDUP_USER
@@ -912,6 +940,8 @@ class HorizonOrchestrator:
         log: bool = True,
     ) -> FilteringPipelineResult:
         """Select final digest items using the same stages for every entry point."""
+        if not self.ai_enabled:
+            return self._select_collection_digest(items, log=log)
         initial = await self.filter_items(
             items,
             threshold=threshold,
@@ -946,6 +976,24 @@ class HorizonOrchestrator:
             topic_dedup_removed=initial.topic_dedup_removed,
             balanced_digest=balanced,
             eligible_count=len(eligible),
+        )
+
+    def _select_collection_digest(
+        self,
+        items: List[ContentItem],
+        *,
+        log: bool = True,
+    ) -> FilteringPipelineResult:
+        """Deterministic selection when AI is disabled: newest first, then quotas."""
+        candidates = sorted(items, key=lambda item: item.published_at, reverse=True)
+        balanced = self.apply_balanced_digest(candidates, log=log)
+        return FilteringPipelineResult(
+            items=balanced.items,
+            threshold_count=len(candidates),
+            topic_dedup_count=len(candidates),
+            topic_dedup_removed=0,
+            balanced_digest=balanced,
+            eligible_count=len(balanced.items),
         )
 
     def passes_profile_filter(
@@ -1093,6 +1141,8 @@ class HorizonOrchestrator:
         Only runs when sources.twitter.fetch_reply_text is True.
         Bounded by max_tweets_to_expand to control cost.
         """
+        if not self.ai_enabled:
+            return
         tw_cfg = self.config.sources.twitter
         if not tw_cfg or not tw_cfg.enabled or not tw_cfg.fetch_reply_text:
             return
@@ -1158,7 +1208,7 @@ class HorizonOrchestrator:
         Args:
             items: Important items to enrich (modified in-place)
         """
-        if not items:
+        if not self.ai_enabled or not items:
             return EnrichmentBatchResult()
 
         self.console.print(
@@ -1194,6 +1244,8 @@ class HorizonOrchestrator:
         Returns:
             List[ContentItem]: Analyzed items
         """
+        if not self.ai_enabled:
+            return items
         self.console.print(f"{self.icons['ai']} Analyzing content with AI...")
 
         ai_client = self.ai_client

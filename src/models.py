@@ -251,11 +251,12 @@ AI_PROVIDER_DEFAULTS = {
 class AIConfig(BaseModel):
     """AI client configuration."""
 
-    provider: AIProvider
+    enabled: bool = True
+    provider: Optional[AIProvider] = None
     provider_chain: Optional[str] = None
-    model: str
+    model: str = ""
     base_url: Optional[str] = None
-    api_key_env: str
+    api_key_env: str = ""
     chatgpt_account: Optional[str] = None
     extra_body: Optional[Dict[str, Any]] = None
     temperature: float = 0.3
@@ -275,6 +276,18 @@ class AIConfig(BaseModel):
             value = dict(value)
             value.setdefault("api_key_env", "")
         return value
+
+    @model_validator(mode="after")
+    def validate_enabled_requirements(self) -> "AIConfig":
+        if not self.enabled:
+            return self
+        if self.provider is None:
+            raise ValueError("ai.provider is required when ai.enabled is true")
+        if not self.model.strip():
+            raise ValueError("ai.model is required when ai.enabled is true")
+        if "api_key_env" not in self.model_fields_set:
+            raise ValueError("ai.api_key_env is required when ai.enabled is true")
+        return self
 
     @model_validator(mode="after")
     def validate_chatgpt_settings(self) -> "AIConfig":

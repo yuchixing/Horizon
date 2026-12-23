@@ -60,8 +60,10 @@ def test_theme_configs_load_and_validate(tmp_path, config_file, expected_label):
 
 def test_domestic_config_has_domestic_channels_and_no_secrets(tmp_path):
     _, config = _load_in_tmp(tmp_path, "data/domestic/config.json")
-    assert config.ai.api_key_env
-    assert "KEY" in config.ai.api_key_env
+    assert config.ai.enabled is False
+    assert config.ai.provider is None
+    assert config.ai.model == ""
+    assert config.ai.api_key_env == ""
     assert config.ai.languages == ["zh"]
     assert config.sources.rss
     assert config.digest.category_groups

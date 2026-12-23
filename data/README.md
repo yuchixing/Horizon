@@ -6,7 +6,9 @@ subscribers and runtime state never collide:
 - `data/overseas/config.json` — overseas sources (GitHub releases, Hacker News,
   RSS, Reddit), `display.label = "[国外]"`. Run with `horizon -d data/overseas`.
 - `data/domestic/config.json` — starting config for domestic Chinese channels
-  (RSS feeds, optional Google News CN search), `display.label = "[国内]"`.
+  (RSS feeds, optional Google News CN search), `display.label = "[国内]"`,
+  `ai.enabled = false` (pure-collection mode: no model or API key needed;
+  deterministic digest by published date and `digest.category_groups` quotas).
   Run with `horizon -d data/domestic`. Add domestic communities such as
   DoraHacks CN feeds as needed; no credentials are stored in these files.
 

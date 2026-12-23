@@ -1,17 +1,9 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-chat",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
-    "temperature": 0.3,
-    "max_tokens": 8192,
-    "throttle_sec": 1,
+    "enabled": false,
     "languages": [
       "zh"
-    ],
-    "analysis_concurrency": 3,
-    "enrichment_concurrency": 3
+    ]
   },
   "processing": {
     "profiles_dir": "profiles",

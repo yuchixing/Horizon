@@ -258,17 +258,18 @@ class HorizonPipelineService:
 
         if check_env:
             required = []
-            if ctx.config.ai.provider == AIProvider.OPENAI_CHATGPT:
-                from ..ai.chatgpt_auth import ChatGPTAuth
-                try:
-                    auth_status = ChatGPTAuth().status(ctx.config.ai.chatgpt_account)
-                except (AIProviderUnavailableError, OSError) as exc:
-                    auth_status = {"connected": False, "plan_usage": False}
-                    warnings.append(str(exc))
-                if not auth_status["plan_usage"]:
-                    warnings.append("ChatGPT plan usage is not connected; run horizon-chatgpt login.")
-            elif ctx.config.ai.provider != AIProvider.OLLAMA:
-                required.append(ctx.config.ai.api_key_env)
+            if ctx.config.ai.enabled:
+                if ctx.config.ai.provider == AIProvider.OPENAI_CHATGPT:
+                    from ..ai.chatgpt_auth import ChatGPTAuth
+                    try:
+                        auth_status = ChatGPTAuth().status(ctx.config.ai.chatgpt_account)
+                    except (AIProviderUnavailableError, OSError) as exc:
+                        auth_status = {"connected": False, "plan_usage": False}
+                        warnings.append(str(exc))
+                    if not auth_status["plan_usage"]:
+                        warnings.append("ChatGPT plan usage is not connected; run horizon-chatgpt login.")
+                elif ctx.config.ai.provider != AIProvider.OLLAMA:
+                    required.append(ctx.config.ai.api_key_env)
             for key in required:
                 if not os.getenv(key):
                     missing_env.append(key)
@@ -289,7 +290,8 @@ class HorizonPipelineService:
             "horizon_path": str(ctx.horizon_path),
             "config_path": str(ctx.config_path),
             "ai": {
-                "provider": ctx.config.ai.provider.value,
+                "enabled": ctx.config.ai.enabled,
+                "provider": ctx.config.ai.provider.value if ctx.config.ai.provider else None,
                 "model": ctx.config.ai.model,
                 "languages": list(ctx.config.ai.languages),
                 "api_key_env": ctx.config.ai.api_key_env,
