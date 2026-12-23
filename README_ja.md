@@ -297,10 +297,6 @@ docker compose run --rm horizon [OPTIONS]
 
 `--data-dir`は、サマリー、購読者ファイル、デフォルト設定の場所を含む状態ディレクトリを変更します。`--config`は設定ファイルだけを変更します。生成されたレポートは`data/summaries/`に保存されます（`--data-dir`を指定した場合は`<data-dir>/summaries/`）。両方の場所を変更する場合やカスタム設定の初期化については、[設定パス](docs/configuration.md#configuration-paths)を参照してください。
 
-### 4. 自動化（オプション）
-
-**GitHub Actions**でHorizonを定期実行できます。[日次ワークフローのテンプレート](.github/workflows/daily-summary.yml.disabled)は現在無効です。環境に合わせて設定し、`daily-summary.yml`に名前を変更すると有効になります。
-
 ## サポートされている情報源
 
 | 情報源 | 取得する内容 | コメント |

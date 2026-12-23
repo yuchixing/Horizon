@@ -34,29 +34,6 @@ container environment, rather than relying on an interactive-shell check.
 Preview output can contain resolved webhook URLs/headers; keep credentials out
 of the user-facing transcript.
 
-## GitHub Actions
-
-Read `.github/workflows/daily-summary.yml.disabled` and
-`.github/workflows/deploy-docs.yml`. The former is a disabled generation template;
-the latter deploys docs on pushes and does not itself generate news.
-
-- Adapt the disabled template into an active `.yml` workflow for the user's
-  repository. Configure its actual config file, secret names, extras, permissions,
-  and Pages destination. Preserve existing unrelated jobs.
-- Use the default branch for scheduled events and keep `workflow_dispatch` for a
-  one-off check. Set a concurrency group so two runs do not publish simultaneously.
-- Interpret the cron expression itself, not an old comment. With no timezone
-  field, GitHub uses UTC. For example, `0 0 * * *` means 08:00 Asia/Shanghai.
-  Check current GitHub syntax if using its timezone field. Scheduled execution
-  can be delayed; describe the configured trigger separately from actual arrival.
-- Restore history into the data directory before generation and persist new
-  history afterwards. Existing Pages posts on `gh-pages` are not automatically
-  present in the runner's `data/summaries`.
-- Verify a dispatched run's logs and output, then the requested Pages URL or
-  notification. A locally written workflow is not yet an active scheduled job.
-
-Current syntax: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
-
 ## Linux server and Docker
 
 Use the host's existing scheduler. For systemd, define a `Type=oneshot` service

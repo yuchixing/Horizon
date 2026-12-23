@@ -292,10 +292,6 @@ docker compose run --rm horizon [OPTIONS]
 
 `--data-dir` 会更改状态目录，包括日报、订阅者文件和默认配置位置；`--config` 只更改配置文件。生成的日报将保存在 `data/summaries/` 目录中（如设置了 `--data-dir`，则保存在 `<data-dir>/summaries/`）。两处位置都要修改，或需要初始化自定义配置位置时，请查看[配置路径](docs/configuration.md#configuration-paths)。
 
-### 4. 自动化（可选）
-
-可使用 **GitHub Actions** 定时运行 Horizon。[每日工作流模板](.github/workflows/daily-summary.yml.disabled) 当前处于禁用状态；根据你的部署配置后，将文件重命名为 `daily-summary.yml` 即可启用。
-
 ## 支持的信息源
 
 | 信息源 | 抓取内容 | 评论收集 |
