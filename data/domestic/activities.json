@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "display": {
+    "label": "[国内]"
+  },
+  "collection": {
+    "hours": 24,
+    "closing_soon_hours": [72, 24],
+    "expand_short_links": true
+  },
+  "aliases": [],
+  "sources": [
+    {
+      "name": "dorahacks_cn",
+      "adapter": "dorahacks_cn",
+      "enabled": false,
+      "tier": "official",
+      "note": "Stub: add an authorized DoraHacks CN public endpoint/native ID parsing, then set enabled=true."
+    },
+    {
+      "name": "domestic_community",
+      "adapter": "domestic_community",
+      "enabled": false,
+      "tier": "community",
+      "note": "Stub: configure authorized domestic community sources (e.g. public event boards), then set enabled=true."
+    }
+  ]
+}

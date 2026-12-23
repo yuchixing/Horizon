@@ -41,6 +41,7 @@ data/config.json
 data/seen.json
 data/summaries/*.md
 data/*/summaries/*.md
+data/*/activities/
 data/*/seen.json
 data/subscribers.json
 data/*/subscribers.json

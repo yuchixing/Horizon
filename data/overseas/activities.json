@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "display": {
+    "label": "[国外]"
+  },
+  "collection": {
+    "hours": 24,
+    "closing_soon_hours": [72, 24],
+    "expand_short_links": true
+  },
+  "aliases": [],
+  "sources": [
+    {
+      "name": "clist",
+      "adapter": "clist",
+      "enabled": true,
+      "tier": "aggregator",
+      "categories": ["hackathon", "event"],
+      "limit": 100,
+      "timeout": 15,
+      "retries": 2,
+      "backoff": 0.5,
+      "api_key_env": "CLIST_API_KEY",
+      "username_env": "CLIST_USERNAME"
+    },
+    {
+      "name": "kaggle",
+      "adapter": "kaggle",
+      "enabled": true,
+      "tier": "official",
+      "limit": 30,
+      "timeout": 15,
+      "retries": 2,
+      "backoff": 0.5,
+      "username_env": "KAGGLE_USERNAME",
+      "key_env": "KAGGLE_KEY"
+    },
+    {
+      "name": "devpost",
+      "adapter": "devpost",
+      "enabled": true,
+      "tier": "official",
+      "api_url": "https://devpost.com/api/hackathons",
+      "url": "https://devpost.com/hackathons",
+      "html_fallback": true,
+      "max_pages": 2,
+      "respect_robots": true,
+      "timeout": 15,
+      "retries": 2,
+      "backoff": 0.5
+    },
+    {
+      "name": "hackernews",
+      "adapter": "hackernews",
+      "enabled": true,
+      "tier": "community",
+      "keywords": ["hackathon", "bounty", "competition"],
+      "hits_per_page": 50,
+      "max_pages": 1,
+      "timeout": 15,
+      "retries": 2,
+      "backoff": 0.5
+    },
+    {
+      "name": "reddit",
+      "adapter": "reddit",
+      "enabled": true,
+      "tier": "community",
+      "subreddits": ["hackathon"],
+      "limit": 25,
+      "keywords": ["hackathon", "bounty", "competition", "prize"],
+      "timeout": 15,
+      "retries": 2,
+      "backoff": 0.5
+    }
+  ]
+}
