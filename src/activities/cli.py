@@ -23,7 +23,7 @@ from .model import (
     utc_now,
 )
 from .report import RunReport, build_report, write_report
-from .store import EventStore, FetchRun, SQLiteEventStore
+from .store import EventStore, FetchRun, SQLiteEventStore, SupabaseEventStore
 
 logger = logging.getLogger("horizon.activities")
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +35,24 @@ def load_config(path: Path) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ValueError(f"activities config must be a JSON object: {path}")
     return raw
+
+
+def build_event_store(
+    config: dict[str, Any], data_dir: Path, state_backend: str | None = None
+) -> EventStore:
+    """Select the state backend from CLI flag or config ``state.backend`` (default sqlite)."""
+    selected = (state_backend or (config.get("state") or {}).get("backend") or "sqlite").lower()
+    if selected == "sqlite":
+        return SQLiteEventStore(data_dir)
+    if selected == "supabase":
+        try:
+            return SupabaseEventStore(deployment=(config.get("display") or {}).get("label", "default"))
+        except ValueError as exc:
+            raise ValueError(
+                "state.backend=supabase requires SUPABASE_URL and SUPABASE_SERVICE_KEY "
+                "environment variables (never store keys in config files)"
+            ) from exc
+    raise ValueError(f"unknown state.backend {selected!r}: expected 'sqlite' or 'supabase'")
 
 
 def build_alias_map(config: dict[str, Any], store: EventStore) -> dict[str, str]:
@@ -72,6 +90,7 @@ async def run_once(
     hours: int | None = None,
     label: str | None = None,
     baseline: bool = False,
+    state_backend: str | None = None,
 ) -> RunReport:
     moment = now or utc_now()
     collection = config.get("collection") or {}
@@ -82,7 +101,7 @@ async def run_once(
     expand_links = bool(collection.get("expand_short_links", True))
     timeout = httpx.Timeout(15.0, connect=8.0)
 
-    with SQLiteEventStore(data_dir) as store:
+    with build_event_store(config, data_dir, state_backend) as store:
         specs = [s for s in (config.get("sources") or []) if isinstance(s, dict) and s.get("enabled", False)]
         async with httpx.AsyncClient(timeout=timeout, follow_redirects=False, headers={"User-Agent": USER_AGENT}) as client:
             results = await asyncio.gather(
@@ -148,21 +167,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--hours", type=int, default=None, help="Collector lookback window in hours")
     parser.add_argument("--label", type=str, default=None, help="Display label (e.g. [国外] / [国内])")
     parser.add_argument("--baseline", action="store_true", help="Cold-start: record state without emitting history")
+    parser.add_argument("--state-backend", choices=["sqlite", "supabase"], default=None,
+                        help="State backend override (default: config state.backend or sqlite)")
     parser.add_argument("--json", action="store_true", help="Print JSON feed to stdout")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     config = load_config(args.config)
     data_dir = args.data_dir or args.config.parent
-    report = asyncio.run(
-        run_once(
-            config,
-            data_dir,
-            hours=args.hours,
-            label=args.label,
-            baseline=args.baseline,
+    try:
+        report = asyncio.run(
+            run_once(
+                config,
+                data_dir,
+                hours=args.hours,
+                label=args.label,
+                baseline=args.baseline,
+                state_backend=args.state_backend,
+            )
         )
-    )
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(report.to_feed(), ensure_ascii=False, indent=2, sort_keys=True))
     else:

@@ -25,3 +25,23 @@ provide a Supabase REST backend for seen events and field-level change detection
 It is opt-in and not wired into the main pipeline; local JSON files remain the
 default. Configure `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` in the environment
 if you use it (service key is server-side only, never commit it).
+
+### Supabase state for `horizon-activities`
+
+`horizon-activities` defaults to SQLite (`state.backend: "sqlite"` in
+`data/{overseas,domestic}/activities.json`, overridable with `--state-backend`).
+To share state between overseas (GitHub Actions) and domestic (Aliyun) runs:
+
+1. Apply `sql/supabase_schema.sql` in the Supabase SQL editor; it creates the
+   `activities`, `activity_sources`, `activity_changes`, `activity_fetch_runs`
+   and supporting tables with RLS enabled.
+2. Set `state.backend` to `"supabase"` in the deployment's `activities.json`
+   (or pass `--state-backend supabase`), and export `SUPABASE_URL` and
+   `SUPABASE_SERVICE_KEY` in the server/CI environment. Missing variables fail
+   loudly; there is no silent fallback to SQLite.
+3. Keep `SUPABASE_SERVICE_KEY` server-side only, never in config files or git,
+   and set explicit RLS policies before exposing any table to clients. Reports
+   are still written locally under `data/{overseas,domestic}/activities/`.
+
+Connectivity from mainland China to Supabase is still unverified; validate it
+before relying on Supabase for the domestic deployment.

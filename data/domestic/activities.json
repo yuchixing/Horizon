@@ -3,6 +3,9 @@
   "display": {
     "label": "[国内]"
   },
+  "state": {
+    "backend": "sqlite"
+  },
   "collection": {
     "hours": 24,
     "closing_soon_hours": [72, 24],
