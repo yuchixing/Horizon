@@ -440,11 +440,16 @@ class SupabaseEventStore(SupabaseStore, EventStore):
         return self._request("GET", table, params=params) or []
 
     def _insert(
-        self, table: str, rows: list[dict[str, Any]], *, prefer: str | None = None
+        self,
+        table: str,
+        rows: list[dict[str, Any]],
+        *,
+        prefer: str | None = None,
+        params: dict[str, str] | None = None,
     ) -> None:
         if not rows:
             return
-        self._request("POST", table, payload=rows, prefer=prefer)
+        self._request("POST", table, payload=rows, prefer=prefer, params=params)
 
     def upsert_event(self, event: Event, *, now: datetime) -> tuple[Event, list[FieldChange], bool]:
         now_str = iso_utc(now) or ""
@@ -518,6 +523,7 @@ class SupabaseEventStore(SupabaseStore, EventStore):
                 for source in event.sources
             ],
             prefer="resolution=merge-duplicates",
+            params={"on_conflict": "canonical_id,source,url"},
         )
         alias_keys = set(event.identity_keys())
         if url_key:

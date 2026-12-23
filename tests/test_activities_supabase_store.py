@@ -126,6 +126,8 @@ class FakePostgREST:
             return httpx.Response(200, json=result[offset:offset + limit])
 
         if request.method == "POST":
+            if table == "activity_sources" and "resolution=merge-duplicates" in (prefer or ""):
+                assert params.get("on_conflict") == "canonical_id,source,url"
             incoming = body if isinstance(body, list) else [body]
             unique = self.UNIQUE_KEYS[table]
             ignore = "resolution=ignore-duplicates" in (prefer or "")
