@@ -48,6 +48,7 @@ horizon-chatgpt = "src.setup.chatgpt:main"
 horizon-webhook = "src.services.webhook_cli:main"
 horizon-wechat = "src.services.wechat_cli:main"
 horizon-board = "src.dashboard.cli:main"
+horizon-activities = "src.activities.cli:main"
 
 [build-system]
 requires = ["hatchling"]
